@@ -1,0 +1,106 @@
+<svg class="story-defs" aria-hidden="true" focusable="false"><defs>
+  <pattern id="hs-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7f9db8" opacity=".25" stroke-width=".8"/></pattern>
+  <pattern id="hs-grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#7f9db8" opacity=".28"/></pattern>
+  <pattern id="hs-conflict" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#c2410c" stroke-width="2"/></pattern>
+  <g id="hs-rug"><rect width="218" height="162" rx="2" fill="url(#hs-grain)"/><rect x="6" y="6" width="206" height="150" rx="1" fill="none"/></g>
+  <g id="hs-bed"><rect width="160" height="200" rx="4"/><path d="M0 7H160M0 64H160V196H0Z" fill="#d6e6f4"/><path d="M0 77Q68 69 160 77M139 77L160 95V77" fill="none"/><rect x="10" y="15" width="65" height="36" rx="6"/><rect x="84" y="15" width="65" height="36" rx="6"/></g>
+  <g id="hs-wardrobe"><rect width="60" height="156" fill="#e8e2d8"/><path d="M5 0V156M5 0L59 78L5 156M0 78H60" fill="none"/></g>
+  <g id="hs-desk"><rect x="40" y="52" width="39" height="36" rx="8"/><path d="M39 80Q60 93 80 80" fill="none"/><rect width="120" height="60" rx="2" fill="#e8e2d8"/><rect x="40" y="12" width="40" height="24" rx="1"/><path d="M36 38H83M8 7H25V27H8Z" fill="none"/></g>
+  <g id="hs-stand"><rect width="38" height="38" rx="2"/><circle cx="19" cy="19" r="11" fill="#e8e2d8"/><circle cx="19" cy="19" r="2"/></g>
+  <g id="hs-openings" fill="none" stroke="#3e5f82" stroke-width="2">
+    <path d="M24 330V250A80 80 0 0 1 104 330" fill="#d6e6f4" fill-opacity=".45"/>
+    <path d="M104 -4H231V4H104ZM104 0H231M168 -4V4"/>
+  </g>
+  <g id="hs-dims" fill="none" stroke="#3e5f82" stroke-width="1.4">
+    <path pathLength="1" d="M0 -14V-52M480 -14V-52M0 -40H200M279 -40H480M-26 0H-58M-26 330H-58M-47 0V127M-47 205V330M-4 -36L4 -44M476 -36L484 -44M-51 4L-43 -4M-51 334L-43 326"/>
+  </g>
+</defs></svg>
+<section id="how" class="drawing-story how-story" data-nav-label="كيف يعمل" aria-labelledby="how-title">
+  <div class="story-stage">
+    <h2 id="how-title">كيف يعمل</h2>
+    <div class="story-beat">
+      <div class="story-copy"><h3>نفهم الغرفة</h3><p>نرسم حدود الغرفة ونحدّد مواضع الباب والنافذة.</p></div>
+      <figure class="hs-plate" data-stage="0">
+  <svg viewBox="0 0 680 510" role="img" aria-label="مخطط الغرفة وفتحاتها وأبعادها">
+    <rect width="680" height="510" fill="url(#hs-grid)"/>
+    <g transform="matrix(1 -.09 .16 .93 101 123)">
+      <path d="M-62 0H505M-62 330H505M0 -64V356M480 -64V356" fill="none" stroke="#a3bacd" stroke-dasharray="8 4 2 4" stroke-width=".85"/>
+      <path d="M0 0H480V330H0Z" fill="white" stroke="#b0c5d7" stroke-width="1.5"/>
+      <path d="M0 0H480V330H104V320H470V10H0Z" fill="#d6e6f4"/>
+      <path class="hs-wall" d="M24 330H0V0H104 M231 0H480V330H104" pathLength="1" fill="none" stroke="#0b1f3b" stroke-linecap="square" stroke-width="6"/>
+      <use class="hs-opening" href="#hs-openings"/>
+      <g class="hs-dim"><use class="hs-dimension-lines" href="#hs-dims"/><g class="drawing-type" text-anchor="middle"><g><foreignObject x="182" y="-55" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">480 cm</span></foreignObject></g><g transform="translate(-42 166) rotate(-90)"><foreignObject x="-58" y="-20" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">330 cm</span></foreignObject></g></g></g>
+      <g class="hs-zones"><path d="M64 52H124V208H64Z M105 242H454V302H105Z" fill="#d6e6f4" stroke="#3e5f82" stroke-dasharray="4 4"/><g><foreignObject x="224" y="261" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">60 cm</span></foreignObject></g></g>
+      <g class="hs-ghost" fill="none" stroke="#7f9db8" stroke-dasharray="4 4"><rect x="84" y="118" width="120" height="60"/><rect x="10" y="61" width="60" height="156"/><rect x="230" y="15" width="38" height="38"/><rect x="248" y="92" width="218" height="162"/><rect x="271" y="19" width="160" height="200" rx="4"/></g>
+      <g class="hs-furniture" fill="white" stroke="#3e5f82" stroke-width="1.8">
+        <g transform="translate(254 86)"><g class="hs-piece hs-rug"><use href="#hs-rug"/></g></g>
+        <g transform="translate(4 52)"><g class="hs-piece hs-wardrobe"><use href="#hs-wardrobe"/></g></g>
+        <g transform="translate(282 8)"><g class="hs-piece hs-bed"><use href="#hs-bed"/></g></g>
+        <g transform="translate(239 10)"><g class="hs-piece hs-stand"><use href="#hs-stand"/></g></g>
+        <g transform="translate(84 118)"><g class="hs-piece hs-desk"><use href="#hs-desk"/></g></g>
+      </g>
+      <path class="hs-warning" d="M84 118H124V178H84Z" fill="url(#hs-conflict)" stroke="#c2410c"/>
+      <g class="hs-shift"><path d="M84 202H124L118 197M124 202L118 207" fill="none" stroke="#3e5f82" stroke-width="2"/><g><foreignObject x="43" y="208" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">40 cm</span></foreignObject></g></g>
+    </g>
+  </svg>
+  <figcaption><span dir="ltr">480 × 330 cm</span><span class="hs-verdict"><b aria-hidden="true">✓</b> ممر الحركة متاح</span></figcaption>
+</figure>
+    </div>
+    <div class="story-beat">
+      <div class="story-copy"><h3>نضع الأثاث</h3><p>نجرّب موضع كل قطعة على المخطط بمقاسها الحقيقي.</p></div>
+      <figure class="hs-plate" data-stage="1">
+  <svg viewBox="0 0 680 510" role="img" aria-label="مواضع الأثاث في الغرفة">
+    <rect width="680" height="510" fill="url(#hs-grid)"/>
+    <g transform="matrix(1 -.09 .16 .93 101 123)">
+      <path d="M-62 0H505M-62 330H505M0 -64V356M480 -64V356" fill="none" stroke="#a3bacd" stroke-dasharray="8 4 2 4" stroke-width=".85"/>
+      <path d="M0 0H480V330H0Z" fill="white" stroke="#b0c5d7" stroke-width="1.5"/>
+      <path d="M0 0H480V330H104V320H470V10H0Z" fill="#d6e6f4"/>
+      <path class="hs-wall" d="M24 330H0V0H104 M231 0H480V330H104" pathLength="1" fill="none" stroke="#0b1f3b" stroke-linecap="square" stroke-width="6"/>
+      <use class="hs-opening" href="#hs-openings"/>
+      <g class="hs-dim"><use class="hs-dimension-lines" href="#hs-dims"/><g class="drawing-type" text-anchor="middle"><g><foreignObject x="182" y="-55" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">480 cm</span></foreignObject></g><g transform="translate(-42 166) rotate(-90)"><foreignObject x="-58" y="-20" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">330 cm</span></foreignObject></g></g></g>
+      <g class="hs-zones"><path d="M64 52H124V208H64Z M105 242H454V302H105Z" fill="#d6e6f4" stroke="#3e5f82" stroke-dasharray="4 4"/><g><foreignObject x="224" y="261" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">60 cm</span></foreignObject></g></g>
+      <g class="hs-ghost" fill="none" stroke="#7f9db8" stroke-dasharray="4 4"><rect x="84" y="118" width="120" height="60"/><rect x="10" y="61" width="60" height="156"/><rect x="230" y="15" width="38" height="38"/><rect x="248" y="92" width="218" height="162"/><rect x="271" y="19" width="160" height="200" rx="4"/></g>
+      <g class="hs-furniture" fill="white" stroke="#3e5f82" stroke-width="1.8">
+        <g transform="translate(254 86)"><g class="hs-piece hs-rug"><use href="#hs-rug"/></g></g>
+        <g transform="translate(4 52)"><g class="hs-piece hs-wardrobe"><use href="#hs-wardrobe"/></g></g>
+        <g transform="translate(282 8)"><g class="hs-piece hs-bed"><use href="#hs-bed"/></g></g>
+        <g transform="translate(239 10)"><g class="hs-piece hs-stand"><use href="#hs-stand"/></g></g>
+        <g transform="translate(84 118)"><g class="hs-piece hs-desk"><use href="#hs-desk"/></g></g>
+      </g>
+      <path class="hs-warning" d="M84 118H124V178H84Z" fill="url(#hs-conflict)" stroke="#c2410c"/>
+      <g class="hs-shift"><path d="M84 202H124L118 197M124 202L118 207" fill="none" stroke="#3e5f82" stroke-width="2"/><g><foreignObject x="43" y="208" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">40 cm</span></foreignObject></g></g>
+    </g>
+  </svg>
+  <figcaption><span dir="ltr">480 × 330 cm</span><span class="hs-verdict"><b aria-hidden="true">✓</b> ممر الحركة متاح</span></figcaption>
+</figure>
+    </div>
+    <div class="story-beat">
+      <div class="story-copy"><h3>نفحص ونقارن</h3><p>نزيح المكتب أربعين سنتيمترًا لفتح الخزانة بحرية.</p></div>
+      <figure class="hs-plate" data-stage="2">
+  <svg viewBox="0 0 680 510" role="img" aria-label="موقع المكتب بعد إخلاء ممر الحركة">
+    <rect width="680" height="510" fill="url(#hs-grid)"/>
+    <g transform="matrix(1 -.09 .16 .93 101 123)">
+      <path d="M-62 0H505M-62 330H505M0 -64V356M480 -64V356" fill="none" stroke="#a3bacd" stroke-dasharray="8 4 2 4" stroke-width=".85"/>
+      <path d="M0 0H480V330H0Z" fill="white" stroke="#b0c5d7" stroke-width="1.5"/>
+      <path d="M0 0H480V330H104V320H470V10H0Z" fill="#d6e6f4"/>
+      <path class="hs-wall" d="M24 330H0V0H104 M231 0H480V330H104" pathLength="1" fill="none" stroke="#0b1f3b" stroke-linecap="square" stroke-width="6"/>
+      <use class="hs-opening" href="#hs-openings"/>
+      <g class="hs-dim"><use class="hs-dimension-lines" href="#hs-dims"/><g class="drawing-type" text-anchor="middle"><g><foreignObject x="182" y="-55" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">480 cm</span></foreignObject></g><g transform="translate(-42 166) rotate(-90)"><foreignObject x="-58" y="-20" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">330 cm</span></foreignObject></g></g></g>
+      <g class="hs-zones"><path d="M64 52H124V208H64Z M105 242H454V302H105Z" fill="#d6e6f4" stroke="#3e5f82" stroke-dasharray="4 4"/><g><foreignObject x="224" y="261" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">60 cm</span></foreignObject></g></g>
+      <g class="hs-ghost" fill="none" stroke="#7f9db8" stroke-dasharray="4 4"><rect x="84" y="118" width="120" height="60"/><rect x="10" y="61" width="60" height="156"/><rect x="230" y="15" width="38" height="38"/><rect x="248" y="92" width="218" height="162"/><rect x="271" y="19" width="160" height="200" rx="4"/></g>
+      <g class="hs-furniture" fill="white" stroke="#3e5f82" stroke-width="1.8">
+        <g transform="translate(254 86)"><g class="hs-piece hs-rug"><use href="#hs-rug"/></g></g>
+        <g transform="translate(4 52)"><g class="hs-piece hs-wardrobe"><use href="#hs-wardrobe"/></g></g>
+        <g transform="translate(282 8)"><g class="hs-piece hs-bed"><use href="#hs-bed"/></g></g>
+        <g transform="translate(239 10)"><g class="hs-piece hs-stand"><use href="#hs-stand"/></g></g>
+        <g transform="translate(84 118)"><g class="hs-piece hs-desk"><use href="#hs-desk"/></g></g>
+      </g>
+      <path class="hs-warning" d="M84 118H124V178H84Z" fill="url(#hs-conflict)" stroke="#c2410c"/>
+      <g class="hs-shift"><path d="M84 202H124L118 197M124 202L118 207" fill="none" stroke="#3e5f82" stroke-width="2"/><g><foreignObject x="43" y="208" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">40 cm</span></foreignObject></g></g>
+    </g>
+  </svg>
+  <figcaption><span dir="ltr">480 × 330 cm</span><span class="hs-verdict"><b aria-hidden="true">✓</b> ممر الحركة متاح</span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+:root {
+  --navy:#0B1F3B;
+  --slate:#3E5F82;
+  --steel:#7F9DB8;
+  --ice:#D6E6F4;
+  --white:#fff;
+  --stone:#E8E2D8;
+  --text:#434A55;
+  --muted:#6E7683;
+  --border:#E2E5E9;
+  --success:#1F8A5B;
+  --warning:#C2410C;
+  --margin:clamp(20px,5.56vw,100px);
+  --nav:clamp(72px,7vw,100px);
+}

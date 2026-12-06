@@ -1,0 +1,16 @@
+{
+  "name": "hayyez-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && node server.js"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.2.0",
+    "@fontsource/tajawal": "^5.2.0",
+    "gsap": "^3.13.0",
+    "three": "^0.170.0"
+  }
+}

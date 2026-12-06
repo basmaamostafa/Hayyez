@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="has-loader">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="HAYYEZ | Every space has potential">حيز — لكل مساحة إمكانيات</title>
+<meta name="description" content="استكشف غرفة بمقاييسها، وجرّب توزيع الأثاث وقارن بين البدائل في حيز، منصة تخطيط الغرف.">
+<link rel="preload" href="assets/fonts/tajawal-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/"}}</script>
+<link rel="icon" href="assets/brand/symbol_c3_light.svg"><link rel="stylesheet" href="css/bundle.css">
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</head><body data-public>
+<div id="loader" hidden aria-hidden="true" inert>
+  <div class="loader-paper"></div>
+  <svg class="loader-symbol" viewBox="-85 -115 975 760" aria-hidden="true">
+    <defs>
+      <path id="loader-structure" d="M33.6 0H655.2L806.4 151.2V554.4H302.4V201.6H369.6V487.2H739.2V179.016L627.384 67.2H33.6V0Z" pathLength="1"/>
+      <path id="loader-h" d="M0 201.6H67.2V319.2H302.4V386.4H67.2V554.4H0V201.6Z"/>
+      <g id="loader-solid"><use href="#loader-structure"/><use href="#loader-h"/></g>
+    </defs>
+    <use class="loader-depth" href="#loader-solid"/>
+    <use class="loader-depth" href="#loader-solid"/>
+    <use class="loader-depth" href="#loader-solid"/>
+    <use class="loader-depth" href="#loader-solid"/>
+    <use class="loader-depth" href="#loader-solid"/>
+    <use class="loader-depth" href="#loader-solid"/>
+    <g class="loader-face">
+      <use class="loader-trace" href="#loader-structure"/>
+      <use class="loader-fill" href="#loader-structure"/>
+      <use class="loader-partition" href="#loader-h"/>
+    </g>
+  </svg>
+</div>
+
+<a class="skip" href="#main"><span data-en="Skip to content">انتقل إلى المحتوى</span></a>
+<header class="hz-header" data-shared-nav>
+<nav class="hz-bar" aria-label="التنقل الرئيسي" data-aria-en="Main navigation">
+  <a class="lockup" href="./index.html" aria-label="حيز، الرئيسية" data-aria-en="HAYYEZ home"><img src="./assets/brand/symbol_dark.svg" width="40" height="27" alt=""><b>حيز<small lang="en">HAYYEZ</small></b></a>
+  <div class="hz-fold" id="hz-fold">
+    <div class="hz-links"><a href="./pages/about.html" data-en="About"><span data-en="About">من نحن</span></a><a href="./pages/contact.html" data-en="Contact"><span data-en="Contact">تواصل معنا</span></a></div>
+    <button type="button" class="hz-language" aria-label="English" lang="en">EN</button>
+    <a class="hz-login" data-login href="./pages/signin.html" data-en="Sign in"><span data-en="Sign in">دخول</span></a>
+  </div>
+  <div class="hz-tail">
+    <div class="hz-account" hidden>
+      <button type="button" class="hz-who" aria-expanded="false" aria-controls="hz-panel"><i class="hz-initial" aria-hidden="true"></i><span class="hz-name"></span><svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="hz-panel" id="hz-panel" hidden>
+        <div class="hz-card"><i class="hz-initial" aria-hidden="true"></i><div><strong class="hz-card-name"></strong><small class="hz-card-mail" dir="ltr"></small></div></div>
+        <a href="./pages/projects.html#profile" data-en="Profile">الملف الشخصي</a>
+        <button type="button" data-signout data-en="Sign out">تسجيل الخروج</button>
+      </div>
+    </div>
+    <a class="hz-primary" data-start href="./pages/signin.html?next=projects" data-en="Start planning">ابدأ التخطيط</a>
+    <button type="button" class="hz-toggle" aria-expanded="false" aria-controls="hz-fold" aria-label="القائمة" data-aria-en="Menu"><i></i><i></i></button>
+  </div>
+<progress class="hz-reading" max="1" value="0" aria-label="تقدّم قراءة الصفحة" data-aria-en="Page reading progress"></progress></nav></header>
+<main id="main" tabindex="-1">
+<section class="hero-track" aria-labelledby="headline"><div class="hero-pin"><svg class="blueprint" width="100%" height="100%" aria-hidden="true"><defs><pattern id="cell" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="var(--border)"/></pattern><pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#cell)"/><path d="M0 120V0H120" fill="none" stroke="var(--steel)" opacity=".42"/></pattern><pattern id="ticks" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 0v12m6-12v4m6-4v4m6-4v4" stroke="var(--steel)"/></pattern></defs><rect width="100%" height="100%" fill="url(#major)"/><rect width="100%" height="12" fill="url(#ticks)"/></svg><div class="wrap hero">
+<div class="hero-copy"><h1 id="headline"><span data-en="Every space">لكل مساحة</span> <span data-en="has potential.">إمكانيات.</span></h1><p class="intro"><span data-en="Draw your room to scale and try each piece in place. See what fits and where you need room to move before buying or moving furniture.">ارسم غرفتك بمقاييسها، وجرّب مكان كل قطعة، ودع حيز يريك ما يناسب وما يعيق الحركة — قبل أن تشتري أو تنقل أي شيء.</span></p>
+<div class="actions"><a class="button primary" data-start href="pages/signin.html?next=projects" data-en="Start planning">ابدأ التخطيط</a><a class="button secondary" href="pages/editor.html?guest=1"><span data-en="Try an example">جرّب مثالًا</span></a></div></div>
+<figure class="plate"><canvas id="room3d" role="img" aria-label="الشعار يتحوّل إلى مخطط ثم إلى غرفة مؤثثة ثلاثية الأبعاد" data-aria-en="The symbol unfolds into a floor plan and a furnished room"></canvas><img class="final" width="1536" height="1024" src="assets/optimized/hero_final.webp" srcset="assets/optimized/hero_final-900.webp 900w, assets/optimized/hero_final.webp 1536w" sizes="(min-width:821px) 60vw, 100vw" alt="" decoding="async"><img class="poster" width="806" height="554" src="assets/brand/symbol_c3_light.svg" alt=""></figure>
+</div></div></section>
+<section class="understand" id="understand" data-nav-label="افهم مساحتك" aria-labelledby="room-title"><div class="u-pin env-navy">
+<div class="u-copy"><h2 id="room-title"><span data-en="Understand your space">حيز يقرأ غرفتك كما هي</span></h2><p class="u-lead"><span data-en="See where furniture fits and where to leave a walkway.">اعرف أين يتّسع الأثاث وأين تحتاج إلى ممرّ.</span></p>
+<ol class="u-beats">
+  <li><b><span data-en="Room boundaries">حدود الغرفة</span></b><p><span data-en="Check the wall lengths and room width.">راجع طول الجدران وعرض الغرفة.</span></p></li>
+  <li><b><span data-en="Doors and windows">الأبواب والنوافذ</span></b><p><span data-en="Mark openings and the space wardrobe doors need.">حدّد الفتحات ومساحة فتح الخزانة.</span></p></li>
+  <li><b><span data-en="Available space">المساحة المتاحة</span></b><p><span data-en="Place each piece and leave room to walk.">اختر مواضع الأثاث واترك ممرًّا للحركة.</span></p></li>
+</ol></div>
+<figure class="u-photo"><img src="assets/optimized/room-empty.webp" srcset="assets/optimized/room-empty-900.webp 900w, assets/optimized/room-empty.webp 1536w" sizes="(max-width:900px) 100vw, 62vw" alt="غرفة فارغة بنافذة على اليسار وخزانة مدمجة في الجدار المقابل وباب على اليمين" width="1536" height="1024" loading="lazy">
+<svg viewBox="0 0 1536 1024" aria-hidden="true" fill="none"><g class="u-bounds"><path d="M370 163H1148V737H370Z"/><path d="M370 737L-30 1024M1148 737L1536 1000M370 163L0 0M1148 163L1536 0"/></g>
+<g class="u-dims"><path d="M370 786H1148M370 770v32M1148 770v32"/><path d="M340 737L-8 986M326 700v-0" opacity="0"/><path d="M96 920L330 760M84 934l22-14M320 748l22-14"/></g>
+<g class="u-open"><path d="M50 30L268 140V640L50 705Z"/><path d="M684 232H1120V720H684Z"/><path d="M1285 250L1385 168V903L1295 830Z"/></g>
+<path class="u-free" d="M370 737H1148L1500 1000L0 1000Z"/></svg>
+<span class="u-tag u-w measure" dir="ltr">480 cm</span><span class="u-tag u-d measure" dir="ltr">330 cm</span>
+<span class="u-tag u-win"><span data-en="Window">نافذة</span></span><span class="u-tag u-clo"><span data-en="Wardrobe">خزانة</span></span><span class="u-tag u-door"><span data-en="Door">باب</span></span><span class="u-tag u-fr"><span data-en="Free space">مساحة حرة</span></span></figure></div></section>
+<svg class="story-defs" aria-hidden="true" focusable="false"><defs>
+  <pattern id="hs-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7f9db8" opacity=".25" stroke-width=".8"/></pattern>
+  <pattern id="hs-grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#7f9db8" opacity=".28"/></pattern>
+  <pattern id="hs-conflict" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#c2410c" stroke-width="2"/></pattern>
+  <g id="hs-rug"><rect width="218" height="162" rx="2" fill="url(#hs-grain)"/><rect x="6" y="6" width="206" height="150" rx="1" fill="none"/></g>
+  <g id="hs-bed"><rect width="160" height="200" rx="4"/><path d="M0 7H160M0 64H160V196H0Z" fill="#d6e6f4"/><path d="M0 77Q68 69 160 77M139 77L160 95V77" fill="none"/><rect x="10" y="15" width="65" height="36" rx="6"/><rect x="84" y="15" width="65" height="36" rx="6"/></g>
+  <g id="hs-wardrobe"><rect width="60" height="156" fill="#e8e2d8"/><path d="M5 0V156M5 0L59 78L5 156M0 78H60" fill="none"/></g>
+  <g id="hs-desk"><rect x="40" y="52" width="39" height="36" rx="8"/><path d="M39 80Q60 93 80 80" fill="none"/><rect width="120" height="60" rx="2" fill="#e8e2d8"/><rect x="40" y="12" width="40" height="24" rx="1"/><path d="M36 38H83M8 7H25V27H8Z" fill="none"/></g>
+  <g id="hs-stand"><rect width="38" height="38" rx="2"/><circle cx="19" cy="19" r="11" fill="#e8e2d8"/><circle cx="19" cy="19" r="2"/></g>
+  <g id="hs-openings" fill="none" stroke="#3e5f82" stroke-width="2">
+    <path d="M24 330V250A80 80 0 0 1 104 330" fill="#d6e6f4" fill-opacity=".45"/>
+    <path d="M104 -4H231V4H104ZM104 0H231M168 -4V4"/>
+  </g>
+  <g id="hs-dims" fill="none" stroke="#3e5f82" stroke-width="1.4">
+    <path pathLength="1" d="M0 -14V-52M480 -14V-52M0 -40H200M279 -40H480M-26 0H-58M-26 330H-58M-47 0V127M-47 205V330M-4 -36L4 -44M476 -36L484 -44M-51 4L-43 -4M-51 334L-43 326"/>
+  </g>
+</defs></svg>
+<section id="how" class="drawing-story how-story env-paper" data-nav-label="كيف يعمل" aria-labelledby="how-title">
+  <div class="story-stage">
+    <h2 id="how-title"><span data-en="How it works">كيف يعمل</span></h2>
+    <div class="story-beat">
+      <div class="story-copy"><h3><span data-en="Map the room">نفهم الغرفة</span></h3><p><span data-en="Trace the walls and mark the door and window.">نرسم حدود الغرفة ونحدّد مواضع الباب والنافذة.</span></p></div>
+      <figure class="hs-plate" data-stage="0">
+  <svg viewBox="0 0 680 510" role="img" aria-label="مخطط الغرفة وفتحاتها وأبعادها" data-aria-en="Room plan with openings and dimensions">
+    <rect width="680" height="510" fill="url(#hs-grid)"/>
+    <g transform="matrix(1 -.09 .16 .93 101 123)">
+      <path d="M-62 0H505M-62 330H505M0 -64V356M480 -64V356" fill="none" stroke="#a3bacd" stroke-dasharray="8 4 2 4" stroke-width=".85"/>
+      <path d="M0 0H480V330H0Z" fill="white" stroke="#b0c5d7" stroke-width="1.5"/>
+      <path d="M0 0H480V330H104V320H470V10H0Z" fill="#d6e6f4"/>
+      <path class="hs-wall" d="M24 330H0V0H104 M231 0H480V330H104" pathLength="1" fill="none" stroke="#0b1f3b" stroke-linecap="square" stroke-width="6"/>
+      <use class="hs-opening" href="#hs-openings"/>
+      <g class="hs-dim"><use class="hs-dimension-lines" href="#hs-dims"/><g class="drawing-type" text-anchor="middle"><g><foreignObject x="182" y="-55" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">480 cm</span></foreignObject></g><g transform="translate(-42 166) rotate(-90)"><foreignObject x="-58" y="-20" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">330 cm</span></foreignObject></g></g></g>
+      <g class="hs-zones"><path d="M64 52H124V208H64Z M105 242H454V302H105Z" fill="#d6e6f4" stroke="#3e5f82" stroke-dasharray="4 4"/><g><foreignObject x="224" y="261" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">60 cm</span></foreignObject></g></g>
+      <g class="hs-ghost" fill="none" stroke="#7f9db8" stroke-dasharray="4 4"><rect x="84" y="118" width="120" height="60"/><rect x="10" y="61" width="60" height="156"/><rect x="230" y="15" width="38" height="38"/><rect x="248" y="92" width="218" height="162"/><rect x="271" y="19" width="160" height="200" rx="4"/></g>
+      <g class="hs-furniture" fill="white" stroke="#3e5f82" stroke-width="1.8">
+        <g transform="translate(254 86)"><g class="hs-piece hs-rug"><use href="#hs-rug"/></g></g>
+        <g transform="translate(4 52)"><g class="hs-piece hs-wardrobe"><use href="#hs-wardrobe"/></g></g>
+        <g transform="translate(282 8)"><g class="hs-piece hs-bed"><use href="#hs-bed"/></g></g>
+        <g transform="translate(239 10)"><g class="hs-piece hs-stand"><use href="#hs-stand"/></g></g>
+        <g transform="translate(84 118)"><g class="hs-piece hs-desk"><use href="#hs-desk"/></g></g>
+      </g>
+      <path class="hs-warning" d="M84 118H124V178H84Z" fill="url(#hs-conflict)" stroke="#c2410c"/>
+      <g class="hs-shift"><path d="M84 202H124L118 197M124 202L118 207" fill="none" stroke="#3e5f82" stroke-width="2"/><g><foreignObject x="43" y="208" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">40 cm</span></foreignObject></g></g>
+    </g>
+  </svg>
+  <figcaption><span dir="ltr">480 × 330 cm</span><span class="hs-verdict"><b aria-hidden="true">✓</b> <span data-en="The walkway is clear">ممر الحركة متاح</span></span></figcaption>
+</figure>
+    </div>
+    <div class="story-beat">
+      <div class="story-copy"><h3><span data-en="Place the furniture">نضع الأثاث</span></h3><p><span data-en="Try each piece on the plan at its actual size.">نجرّب موضع كل قطعة على المخطط بمقاسها الحقيقي.</span></p></div>
+      <figure class="hs-plate" data-stage="1">
+  <svg viewBox="0 0 680 510" role="img" aria-label="مواضع الأثاث في الغرفة" data-aria-en="Furniture positions in the room">
+    <rect width="680" height="510" fill="url(#hs-grid)"/>
+    <g transform="matrix(1 -.09 .16 .93 101 123)">
+      <path d="M-62 0H505M-62 330H505M0 -64V356M480 -64V356" fill="none" stroke="#a3bacd" stroke-dasharray="8 4 2 4" stroke-width=".85"/>
+      <path d="M0 0H480V330H0Z" fill="white" stroke="#b0c5d7" stroke-width="1.5"/>
+      <path d="M0 0H480V330H104V320H470V10H0Z" fill="#d6e6f4"/>
+      <path class="hs-wall" d="M24 330H0V0H104 M231 0H480V330H104" pathLength="1" fill="none" stroke="#0b1f3b" stroke-linecap="square" stroke-width="6"/>
+      <use class="hs-opening" href="#hs-openings"/>
+      <g class="hs-dim"><use class="hs-dimension-lines" href="#hs-dims"/><g class="drawing-type" text-anchor="middle"><g><foreignObject x="182" y="-55" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">480 cm</span></foreignObject></g><g transform="translate(-42 166) rotate(-90)"><foreignObject x="-58" y="-20" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">330 cm</span></foreignObject></g></g></g>
+      <g class="hs-zones"><path d="M64 52H124V208H64Z M105 242H454V302H105Z" fill="#d6e6f4" stroke="#3e5f82" stroke-dasharray="4 4"/><g><foreignObject x="224" y="261" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">60 cm</span></foreignObject></g></g>
+      <g class="hs-ghost" fill="none" stroke="#7f9db8" stroke-dasharray="4 4"><rect x="84" y="118" width="120" height="60"/><rect x="10" y="61" width="60" height="156"/><rect x="230" y="15" width="38" height="38"/><rect x="248" y="92" width="218" height="162"/><rect x="271" y="19" width="160" height="200" rx="4"/></g>
+      <g class="hs-furniture" fill="white" stroke="#3e5f82" stroke-width="1.8">
+        <g transform="translate(254 86)"><g class="hs-piece hs-rug"><use href="#hs-rug"/></g></g>
+        <g transform="translate(4 52)"><g class="hs-piece hs-wardrobe"><use href="#hs-wardrobe"/></g></g>
+        <g transform="translate(282 8)"><g class="hs-piece hs-bed"><use href="#hs-bed"/></g></g>
+        <g transform="translate(239 10)"><g class="hs-piece hs-stand"><use href="#hs-stand"/></g></g>
+        <g transform="translate(84 118)"><g class="hs-piece hs-desk"><use href="#hs-desk"/></g></g>
+      </g>
+      <path class="hs-warning" d="M84 118H124V178H84Z" fill="url(#hs-conflict)" stroke="#c2410c"/>
+      <g class="hs-shift"><path d="M84 202H124L118 197M124 202L118 207" fill="none" stroke="#3e5f82" stroke-width="2"/><g><foreignObject x="43" y="208" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">40 cm</span></foreignObject></g></g>
+    </g>
+  </svg>
+  <figcaption><span dir="ltr">480 × 330 cm</span><span class="hs-verdict"><b aria-hidden="true">✓</b> <span data-en="The walkway is clear">ممر الحركة متاح</span></span></figcaption>
+</figure>
+    </div>
+    <div class="story-beat">
+      <div class="story-copy"><h3><span data-en="Check and compare">نفحص ونقارن</span></h3><p><span data-en="Move the desk 40 cm to give the wardrobe doors room to open.">نزيح المكتب أربعين سنتيمترًا لفتح الخزانة بحرية.</span></p></div>
+      <figure class="hs-plate" data-stage="2">
+  <svg viewBox="0 0 680 510" role="img" aria-label="موقع المكتب بعد إخلاء ممر الحركة" data-aria-en="Desk position with a clear walkway">
+    <rect width="680" height="510" fill="url(#hs-grid)"/>
+    <g transform="matrix(1 -.09 .16 .93 101 123)">
+      <path d="M-62 0H505M-62 330H505M0 -64V356M480 -64V356" fill="none" stroke="#a3bacd" stroke-dasharray="8 4 2 4" stroke-width=".85"/>
+      <path d="M0 0H480V330H0Z" fill="white" stroke="#b0c5d7" stroke-width="1.5"/>
+      <path d="M0 0H480V330H104V320H470V10H0Z" fill="#d6e6f4"/>
+      <path class="hs-wall" d="M24 330H0V0H104 M231 0H480V330H104" pathLength="1" fill="none" stroke="#0b1f3b" stroke-linecap="square" stroke-width="6"/>
+      <use class="hs-opening" href="#hs-openings"/>
+      <g class="hs-dim"><use class="hs-dimension-lines" href="#hs-dims"/><g class="drawing-type" text-anchor="middle"><g><foreignObject x="182" y="-55" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">480 cm</span></foreignObject></g><g transform="translate(-42 166) rotate(-90)"><foreignObject x="-58" y="-20" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure " dir="ltr">330 cm</span></foreignObject></g></g></g>
+      <g class="hs-zones"><path d="M64 52H124V208H64Z M105 242H454V302H105Z" fill="#d6e6f4" stroke="#3e5f82" stroke-dasharray="4 4"/><g><foreignObject x="224" y="261" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">60 cm</span></foreignObject></g></g>
+      <g class="hs-ghost" fill="none" stroke="#7f9db8" stroke-dasharray="4 4"><rect x="84" y="118" width="120" height="60"/><rect x="10" y="61" width="60" height="156"/><rect x="230" y="15" width="38" height="38"/><rect x="248" y="92" width="218" height="162"/><rect x="271" y="19" width="160" height="200" rx="4"/></g>
+      <g class="hs-furniture" fill="white" stroke="#3e5f82" stroke-width="1.8">
+        <g transform="translate(254 86)"><g class="hs-piece hs-rug"><use href="#hs-rug"/></g></g>
+        <g transform="translate(4 52)"><g class="hs-piece hs-wardrobe"><use href="#hs-wardrobe"/></g></g>
+        <g transform="translate(282 8)"><g class="hs-piece hs-bed"><use href="#hs-bed"/></g></g>
+        <g transform="translate(239 10)"><g class="hs-piece hs-stand"><use href="#hs-stand"/></g></g>
+        <g transform="translate(84 118)"><g class="hs-piece hs-desk"><use href="#hs-desk"/></g></g>
+      </g>
+      <path class="hs-warning" d="M84 118H124V178H84Z" fill="url(#hs-conflict)" stroke="#c2410c"/>
+      <g class="hs-shift"><path d="M84 202H124L118 197M124 202L118 207" fill="none" stroke="#3e5f82" stroke-width="2"/><g><foreignObject x="43" y="208" width="116" height="36"><span xmlns="http://www.w3.org/1999/xhtml" class="story-measure drawing-type" dir="ltr">40 cm</span></foreignObject></g></g>
+    </g>
+  </svg>
+  <figcaption><span dir="ltr">480 × 330 cm</span><span class="hs-verdict"><b aria-hidden="true">✓</b> <span data-en="The walkway is clear">ممر الحركة متاح</span></span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+<section class="scan" id="start" data-nav-label="ابدأ بتصوير غرفتك" aria-labelledby="scan-title">
+<div class="scan-pin">
+<div class="scan-copy">
+<h2 id="scan-title"><span data-en="From a room photo to a plan">صوّر غرفتك، ودع حيز يرسمها.</span></h2>
+<p class="scan-lead"><span data-en="Follow this example scan across the walls, openings and furniture. Review the plan and confirm its dimensions before placing furniture.">مرّر كاميرا الهاتف على الجدران والفتحات والأثاث. ثم راجع مخطط الغرفة وأكّد أبعادها قبل توزيع القطع.</span></p>
+<ol class="scan-steps" aria-live="polite"><li class="on"><i></i><span data-en="Move the phone slowly">حرّك الهاتف ببطء</span></li><li><i></i><span data-en="Identify openings and furniture">يتعرّف على الفتحات والقطع</span></li><li><i></i><span data-en="Review the room plan">مخطط جاهز للمراجعة</span></li></ol>
+<div class="scan-actions"><a class="button primary" href="pages/room-setup.html?method=camera"><span data-en="Start with a photo">ابدأ بتصوير غرفتك</span></a><a class="scan-alt" href="pages/room-setup.html?method=template"><span data-en="Choose a room shape">أو اختر شكل غرفتك</span></a></div>
+
+</div>
+<div class="scan-stage" role="img" aria-label="هاتف يمسح غرفة معيشة، فتظهر حدود النافذة والأريكة والكرسي والطاولة والباب، ثم يتحول المسح إلى مخطط بالقياس" data-aria-en="Illustrative room scan showing furniture and openings before revealing the measured plan">
+<div class="scan-ground" aria-hidden="true"></div>
+<div class="phone"><div class="phone-body"><span class="pb-btn pb-a"></span><span class="pb-btn pb-b"></span><span class="pb-btn pb-c"></span>
+<div class="screen">
+<div class="feed" dir="ltr"><div class="cam"><img src="assets/optimized/room_livingroom_rearrange_v1.webp" srcset="assets/optimized/room_livingroom_rearrange_v1-900.webp 900w, assets/optimized/room_livingroom_rearrange_v1.webp 1536w" sizes="70vw" alt="" width="1536" height="1024" decoding="async">
+<svg class="det" viewBox="0 0 900 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
+<g class="pts"><circle cx="130" cy="96" r="3"/><circle cx="238" cy="214" r="3"/><circle cx="300" cy="150" r="3"/><circle cx="190" cy="300" r="3"/><circle cx="430" cy="130" r="3"/><circle cx="520" cy="210" r="3"/><circle cx="610" cy="120" r="3"/><circle cx="700" cy="226" r="3"/><circle cx="460" cy="330" r="3"/><circle cx="560" cy="400" r="3"/><circle cx="660" cy="340" r="3"/><circle cx="830" cy="150" r="3"/><circle cx="850" cy="420" r="3"/><circle cx="330" cy="480" r="3"/><circle cx="150" cy="520" r="3"/><circle cx="640" cy="520" r="3"/></g>
+<g class="box b-win" data-at="1"><path pathLength="1" d="M96 50L272 72V298L98 308Z"/></g>
+<g class="box b-chair" data-at="1"><path pathLength="1" d="M152 283L238 280L315 320V382L240 410V456L164 438L152 380Z"/></g>
+<g class="box b-side" data-at="1"><path pathLength="1" d="M0 338L112 337L108 560L68 568L0 430Z"/></g>
+<g class="box b-table" data-at="2"><path pathLength="1" d="M253 395L372 373L516 435L500 462V505L385 588L262 495Z"/></g>
+<g class="box b-sofa" data-at="2"><path pathLength="1" d="M348 310L452 264L776 288L782 372V520L700 556L510 470L348 372Z"/></g>
+<g class="box b-door" data-at="3"><path pathLength="1" d="M782 0H892V590L800 520L782 480Z"/></g>
+<path class="floor" pathLength="1" d="M112 415L350 372L782 520L842 600H0V520Z"/>
+</svg>
+<span class="tag t-win" style="--x:19%;--y:6%"><span data-en="Window">نافذة</span></span><span class="tag t-chair" style="--x:26%;--y:43%"><span data-en="Chair">كرسي</span></span><span class="tag t-side" style="--x:5%;--y:55%"><span data-en="Storage unit">وحدة تخزين</span></span>
+<span class="tag t-table" style="--x:42%;--y:66%"><span data-en="Table">طاولة</span></span><span class="tag t-sofa" style="--x:70%;--y:46%"><span data-en="Sofa">أريكة</span></span><span class="tag t-door" style="--x:90%;--y:12%"><span data-en="Door">باب</span></span>
+</div></div>
+<div class="beam" aria-hidden="true"></div>
+<div class="screen-plan" aria-hidden="true"><svg viewBox="0 0 330 480" fill="none"><defs><pattern id="sp-g" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#7f9db8" stroke-opacity=".22"/></pattern></defs><rect width="330" height="480" fill="url(#sp-g)"/>
+<path class="sp-wall" pathLength="1" d="M30 40H300V440H30Z" stroke="#0B1F3B" stroke-width="8"/>
+<path class="sp-open" d="M30 90V160M30 200V300M300 280V360" stroke="#fff" stroke-width="10"/>
+<path class="sp-door" d="M300 360A70 70 0 0 0 232 440" stroke="#3E5F82" stroke-width="2" fill="#d6e6f4" fill-opacity=".6"/>
+<g class="sp-f" stroke="#3E5F82" stroke-width="2"><rect x="60" y="76" width="96" height="62" fill="#e8e2d8"/><rect x="62" y="180" width="64" height="150" rx="4" fill="#e8e2d8"/><rect x="190" y="95" width="82" height="215" rx="6" fill="#d6e6f4"/><path d="M190 135H272M190 190H272"/><circle cx="104" cy="395" r="26" fill="#e8e2d8"/></g>
+<g class="sp-d" stroke="#3E5F82" stroke-width="1.4"><path d="M30 24H300M30 17v14M300 17v14M316 40V440M309 40h14M309 440h14"/></g>
+<text class="sp-t1" x="165" y="20" text-anchor="middle" font-size="13" font-family="Manrope" fill="#3E5F82">330 cm</text><text class="sp-t2" x="326" y="240" text-anchor="middle" font-size="13" font-family="Manrope" fill="#3E5F82" transform="rotate(90 326 240)">480 cm</text></svg>
+<div class="sp-bar"><b><span data-en="Room plan">مخطط الغرفة</span></b><span data-en="Dimensions in centimetres">الأبعاد بالسنتيمتر</span></div></div>
+<div class="hud"><span class="hud-rec"><i></i><span data-en="Scan">مسح</span></span><div class="hud-guide"></div><span class="hud-hint"><span data-en="Move the phone slowly">حرّك الهاتف ببطء</span></span></div>
+<span class="glass" aria-hidden="true"></span>
+</div><span class="island" aria-hidden="true"></span></div></div>
+</div>
+</div>
+</section>
+<section class="lab" id="plan" data-nav-label="جرّب قبل أن تنقل" aria-labelledby="lab-title"><div class="lab-pin env-light">
+<div class="lab-copy"><h2 id="lab-title"><span data-en="Try it before you move it">جرّب قبل أن تنقل</span></h2><p class="lab-lead"><span data-en="Follow the bed as it moves to see when the wardrobe doors can open.">تابع حركة السرير لترى متى تتّسع المساحة لفتح الخزانة.</span></p>
+<div class="lab-metric"><span data-en="Gap between the wardrobe and bed">المسافة بين الخزانة والسرير</span><b id="lab-gap" class="measure" dir="ltr">3 cm</b><i role="status" id="lab-chip" data-state="warn"><span data-en="Wardrobe blocked">الخزانة لا تُفتح</span></i></div>
+<p class="lab-note" id="lab-move"><span data-en="The bed is in its starting position.">السرير في موضعه الأول.</span></p></div>
+<figure class="lab-stage"><canvas id="lab3d" role="img" aria-label="غرفة ثلاثية الأبعاد يتحرك فيها السرير بعيدًا عن مسار فتح الخزانة" data-aria-en="The bed moves away from the wardrobe doors"></canvas></figure></div></section>
+<section id="usecases" class="uc" data-nav-label="حالات الاستخدام" aria-labelledby="uc-title">
+  <svg class="uc-defs" aria-hidden="true" width="0" height="0"><defs>
+    <pattern id="uc-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" fill="none" stroke="currentColor" stroke-width="1.4"/></pattern>
+    <clipPath id="uc-swing-zone"><path d="M0 330V240A90 90 0 0 1 90 330Z"/></clipPath>
+    <clipPath id="uc-fixed-cabinet"><rect x="8" y="3" width="132" height="60"/></clipPath>
+    <pattern id="uc-warning-hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#c2410c" stroke-width="2"/></pattern>
+    <path id="uc-wall" d="M90 330H480V0H356 M226 0H0V330" fill="none" stroke="#d6e6f4" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+    <g id="uc-window" fill="none" stroke="#7f9db8" stroke-width="1.5"><path d="M226 -4H356V4H226ZM226 0H356M291 -4V4"/></g>
+    <g id="uc-room-dims" class="uc-measure"><path d="M0 -15V-46M480 -15V-46M0 -35H186M294 -35H480M-4 -31l8 -8m472 8l8 -8M-16 0H-43M-16 330H-43M-31 0V116M-31 214V330M-35 4l8 -8m-8 338l8 -8"/><text x="240" y="-29">480 cm</text><text transform="translate(-25 165) rotate(-90)">330 cm</text></g>
+    <g id="uc-bed" class="uc-piece"><rect width="160" height="200"/><path d="M0 52H160M9 10H75V42H9ZM85 10H151V42H85Z"/></g>
+    <g id="uc-desk" class="uc-piece"><rect width="140" height="70"/><path d="M50 70V51H90V70"/></g>
+    <g id="uc-sofa" class="uc-piece"><rect width="200" height="90"/><path d="M0 18H200M15 18V90M100 18V90M185 18V90"/></g>
+    <g id="uc-cabinet" class="uc-piece"><rect width="120" height="60"/><path d="M0 60L60 20L120 60M60 0V60"/></g>
+  </defs></svg>
+  <div class="uc-stage">
+    <svg class="uc-environment" viewBox="0 0 1300 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor"><path stroke-width="5" d="M-120 170H170V-100M170 60H690L785 155V330M1380 630H1090V960M1090 775H715V705H605"/><path d="M-60 184H185V74H684L771 161V330M20 60V200M-20 472H1360M140 710L1000 -40M816 940V-70M930 630H1090V470A160 160 0 0 0 930 630"/><circle cx="185" cy="74" r="180" stroke-dasharray="6 9"/></g></svg>
+    <div class="uc-sweep" aria-hidden="true"></div>
+    <div class="uc-inner">
+      <div class="uc-heading"><h2 id="uc-title" data-en="Know what fits before you move a single piece">افهم ما يناسب غرفتك قبل أن تنقل أي قطعة</h2>
+        <p data-en="Pick a question to see, on the plan, how many centimetres a piece needs and how much room is left to move.">اختر سؤالًا لترى على المخطط كم سنتيمترًا تحتاجه القطعة، وما يتبقى من مساحة للحركة.</p>
+      </div>
+      <div class="uc-progress" role="tablist" aria-labelledby="uc-title">
+        <button type="button" role="tab" id="uc-tab-1" aria-controls="uc-panel-1" aria-selected="true" tabindex="0"><span data-en="How wide is the walkway?">كم يبقى للممر؟</span></button>
+        <button type="button" role="tab" id="uc-tab-2" aria-controls="uc-panel-2" aria-selected="false" tabindex="-1"><span data-en="Does the sofa block the door?">هل تعيق الأريكة فتح الباب؟</span></button>
+        <button type="button" role="tab" id="uc-tab-3" aria-controls="uc-panel-3" aria-selected="false" tabindex="-1"><span data-en="Will the wardrobe fit?">هل تتّسع المساحة للخزانة؟</span></button>
+      </div>
+      <div class="uc-chapters">
+        <article class="uc-chapter" role="tabpanel" id="uc-panel-1" aria-labelledby="uc-tab-1" tabindex="0">
+          <div class="uc-copy"><h3><span data-en="A 102 cm walkway">ممرّ بعرض ١٠٢ سم</span></h3><p><span data-en="In this 480 × 330 cm room, the hatched area shows the walkway at the foot of the bed.">في غرفة أبعادها ٤٨٠ × ٣٣٠ سم، يترك هذا التوزيع ممرًّا أمام السرير. تحدّد الخطوط المائلة مساحته.</span></p></div>
+          <figure class="uc-sheet"><svg viewBox="-61 -64 575 463" role="img" aria-label="غرفة نوم بمقاس ٤٨٠ × ٣٣٠ سم، فيها سرير وخزانة ومكتب وممر مفتوح." data-aria-en="A 480 × 330 cm bedroom with a clear walkway">
+          <rect width="480" height="330" class="uc-floor"/>
+          <path class="uc-trace" d="M90 330H480V0H356 M226 0H0V330" pathLength="1"/>
+          <g class="uc-openings"><use href="#uc-window"/><path class="uc-door" d="M0 240V330M0 240A90 90 0 0 1 90 330"/></g>
+          <g class="uc-room-rules"><use href="#uc-room-dims"/></g>
+          <path class="uc-lane" d="M95 319V217H298V319Z" fill="url(#uc-hatch)"/>
+          <g class="uc-place"><use href="#uc-bed" x="20" y="9"/></g>
+          <g class="uc-place"><use href="#uc-cabinet" transform="translate(466 314) rotate(180) scale(1.5 1)"/></g>
+          <g class="uc-place"><use href="#uc-desk" x="237" y="9"/></g>
+          </svg><figcaption class="uc-verdict chamfer"><span aria-hidden="true">✓</span> <span data-en="Furniture in place · Walkway clear">كل قطعة في مكانها · الممر حر</span></figcaption></figure>
+        </article>
+        <article class="uc-chapter" role="tabpanel" id="uc-panel-2" aria-labelledby="uc-tab-2" tabindex="0">
+          <div class="uc-copy"><h3><span data-en="From 12 to 62 cm">من ١٢ إلى ٦٢ سم</span></h3><p><span data-en="Moving the sofa 40 cm gives the door more room to swing open.">بإزاحة الأريكة ٤٠ سم، يتّسع الفراغ بين طرف الباب وقائمه عند الفتح.</span></p></div>
+          <figure class="uc-sheet"><svg viewBox="-61 -64 575 463" role="img" aria-label="بعد إزاحة الكنبة ٤٠ سم، يتسع الفراغ بين طرف الباب والقائم من ١٢ إلى ٦٢ سم." data-aria-en="Moving the sofa 40 cm increases clearance from 12 to 62 cm">
+          <rect width="480" height="330" class="uc-floor"/><use href="#uc-wall"/><use href="#uc-window"/><use href="#uc-room-dims"/>
+          <use href="#uc-desk" x="320" y="12"/>
+          <g class="uc-piece"><rect x="200" y="94" width="120" height="60"/></g>
+          <g class="uc-shift"><use href="#uc-sofa" x="105" y="200"/></g>
+          <g clip-path="url(#uc-swing-zone)"><rect class="uc-shift" x="105" y="200" width="200" height="90" fill="url(#uc-warning-hatch)"/></g>
+          <path class="uc-swing" d="M0 240A90 90 0 0 1 90 330" fill="none" stroke-dasharray="5 4"/>
+          <path class="uc-leaf" d="M0 330H90" transform="rotate(-71.87 0 330)"/>
+          <g class="uc-measure"><path class="uc-gap" d="M28 347H90M28 340V354M90 340V354"/><text class="uc-gap-value" x="58" y="377">62 cm</text></g>
+          </svg><figcaption class="uc-verdict chamfer"><span aria-hidden="true">✓</span> <span data-en="Door opens · Wider passage">الباب يفتح · الممر أوسع</span></figcaption></figure>
+        </article>
+        <article class="uc-chapter" role="tabpanel" id="uc-panel-3" aria-labelledby="uc-tab-3" tabindex="0">
+          <div class="uc-copy"><h3><span data-en="20 cm of wall to spare">يتبقّى ٢٠ سم على الجدار</span></h3><p><span data-en="The wardrobe is 120 cm wide and the wall is 140 cm long. Each door needs another 60 cm of clear space in front.">عرض الخزانة ١٢٠ سم وطول الجدار المتاح ١٤٠ سم. وتحتاج كل ضلفة إلى ٦٠ سم أمامها لتفتح.</span></p></div>
+          <figure class="uc-sheet"><svg viewBox="-24 -53 354 255" role="img" aria-label="خزانة بعرض ١٢٠ وعمق ٦٠ سم على جدار متاح طوله ١٤٠ سم، مع قوسي فتح الضلفتين." data-aria-en="A wardrobe 120 cm wide and 60 cm deep against a 140 cm wall, with both doors open">
+          <path class="uc-floor" d="M0 0H280V180H0Z"/>
+          <path class="uc-zoom-wall" d="M0 167V0H280V167"/>
+          <g class="uc-measure"><path d="M140 -8V-35M280 -8V-35M140 -24H178M242 -24H280M137 -21l6 -6m134 6l6 -6"/><text x="210" y="-20">140 cm</text></g>
+          <g class="uc-piece"><rect x="8" y="3" width="132" height="60"/><path d="M8 63L74 27L140 63M74 3V63"/></g>
+          <g class="uc-doors"><path d="M150 63V123A60 60 0 0 0 210 63A60 60 0 0 0 270 123V63" fill="url(#uc-hatch)"/></g>
+          <g class="uc-drag"><use href="#uc-cabinet" x="150" y="3"/>
+            <g class="uc-measure"><path d="M150 127V145M270 127V145M150 140H181M239 140H270"/><text x="210" y="144">120 cm</text></g></g>
+          <g clip-path="url(#uc-fixed-cabinet)"><rect class="uc-drag" x="150" y="3" width="120" height="60" fill="url(#uc-warning-hatch)"/></g>
+          <g class="uc-measure"><path d="M287 3H302M287 63H302M297 3V63"/><text transform="translate(313 33) rotate(-90)">60 cm</text></g>
+          </svg><figcaption class="uc-verdict chamfer"><span aria-hidden="true">✓</span> <span data-en="Wardrobe fits · Both doors open">الخزانة تتّسع · الضلفتان تفتحان</span></figcaption></figure>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="faq" class="faq work-section env-light" aria-labelledby="faq-title">
+<h2 id="faq-title"><span data-en="Frequently asked questions">الأسئلة الشائعة</span></h2>
+<div>
+<details><summary><span data-en="Do I need an account to try HAYYEZ?">هل أحتاج إلى حساب لتجربة حيز؟</span></summary><p><span data-en="You can open an example straight away. Create a demo account to save your own projects.">يمكنك تجربة مثال جاهز مباشرة. تحتاج إلى حساب لإنشاء مشروعك وحفظه.</span></p></details>
+<details><summary><span data-en="How do I start planning a room?">كيف أبدأ تخطيط غرفتي؟</span></summary><p><span data-en="Take a photo, upload images or a floor plan, or choose a template and enter the room dimensions.">صوّر الغرفة بهاتفك، أو ارفع صورًا أو مخططًا، أو اختر قالبًا وأدخل أبعاد الغرفة.</span></p></details>
+<details><summary><span data-en="Can I edit the plan?">هل يمكنني تعديل المخطط؟</span></summary><p><span data-en="Yes. Adjust dimensions, add openings and change the door swing before placing furniture.">نعم. يمكنك تصحيح الأبعاد وإضافة الفتحات وتعديل اتجاه فتح الأبواب قبل توزيع الأثاث.</span></p></details>
+<details><summary><span data-en="What if the plan has no scale?">ماذا لو غاب مقياس الرسم؟</span></summary><p><span data-en="Enter a measurement you know, such as the length of one wall. Then check the remaining dimensions.">أدخل قياسًا تعرفه، مثل طول أحد الجدران، ثم راجع بقية الأبعاد وأكّدها.</span></p></details>
+<details><summary><span data-en="Can I compare two layouts?">هل يمكنني مقارنة توزيعَين؟</span></summary><p><span data-en="Yes. Save each layout under its own name, then compare furniture positions and circulation space.">نعم. احفظ كل توزيع للغرفة باسم مستقل، ثم قارن مواضع القطع ومساحات الحركة.</span></p></details>
+<details><summary><span data-en="Which units can I use?">ما وحدة القياس؟</span></summary><p><span data-en="HAYYEZ uses centimetres by default. You can switch to metres in the editor.">يستخدم حيز السنتيمتر افتراضيًا، ويمكنك عرض الأبعاد بالمتر.</span></p></details>
+</div></section>
+<section id="cta" class="env-navy"><div class="wrap closing"><div class="closing-copy"><h2><span data-en="Start with">ابدأ بخطة،</span><br><span data-en="a plan.">لا بتخمين.</span></h2><div class="actions"><a class="button secondary" data-start href="pages/signin.html?next=projects" data-en="Start planning">ابدأ التخطيط</a><a class="button outline" href="pages/editor.html?guest=1"><span data-en="Try an example">جرّب مثالًا</span></a></div></div><div class="closing-mark" aria-hidden="true"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:0"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:1"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:2"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:3"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:4"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:5"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:6"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:7"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:8"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:9"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:10"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:11"><img width="806" height="554" alt="" src="assets/brand/symbol_mono_white.svg" style="--layer:12"><img width="806" height="554" alt="" src="assets/brand/symbol_dark.svg" style="--layer:13"></div></div></section></main>
+<footer class="site-footer on-dark"><div class="foot-in">
+<a class="lockup" href="./index.html" aria-label="حيز، الرئيسية" data-aria-en="HAYYEZ home"><img src="./assets/brand/symbol_dark.svg" width="38" height="26" alt=""><b>حيز<small lang="en">HAYYEZ</small></b></a>
+<nav aria-label="روابط التذييل" data-aria-en="Footer links"><a href="./index.html" data-en="Home">الرئيسية</a><a href="./pages/about.html" data-en="About">من نحن</a><a href="./pages/contact.html" data-en="Contact">تواصل معنا</a><a href="./pages/brand.html" data-en="Brand Guidelines">الهوية البصرية</a><a data-start href="./pages/signin.html?next=projects" data-en="Start planning">ابدأ التخطيط</a></nav>
+<span class="foot-c"><span data-en="© HAYYEZ">© حيز</span></span></div></footer></body></html>

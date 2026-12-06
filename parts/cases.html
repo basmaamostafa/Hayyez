@@ -1,0 +1,73 @@
+﻿<section id="usecases" class="uc" data-nav-label="حالات الاستخدام" aria-labelledby="uc-title" dir="rtl">
+  <svg class="uc-defs" aria-hidden="true" width="0" height="0"><defs>
+    <pattern id="uc-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" fill="none" stroke="currentColor" stroke-width="1.4"/></pattern>
+    <clipPath id="uc-swing-zone"><path d="M0 330V240A90 90 0 0 1 90 330Z"/></clipPath>
+    <clipPath id="uc-fixed-cabinet"><rect x="8" y="3" width="132" height="60"/></clipPath>
+    <pattern id="uc-warning-hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#c2410c" stroke-width="2"/></pattern>
+    <path id="uc-wall" d="M90 330H480V0H356 M226 0H0V330" fill="none" stroke="#d6e6f4" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+    <g id="uc-window" fill="none" stroke="#7f9db8" stroke-width="1.5"><path d="M226 -4H356V4H226ZM226 0H356M291 -4V4"/></g>
+    <g id="uc-room-dims" class="uc-measure"><path d="M0 -15V-46M480 -15V-46M0 -35H186M294 -35H480M-4 -31l8 -8m472 8l8 -8M-16 0H-43M-16 330H-43M-31 0V116M-31 214V330M-35 4l8 -8m-8 338l8 -8"/><text x="240" y="-29">480 cm</text><text transform="translate(-25 165) rotate(-90)">330 cm</text></g>
+    <g id="uc-bed" class="uc-piece"><rect width="160" height="200"/><path d="M0 52H160M9 10H75V42H9ZM85 10H151V42H85Z"/></g>
+    <g id="uc-desk" class="uc-piece"><rect width="140" height="70"/><path d="M50 70V51H90V70"/></g>
+    <g id="uc-sofa" class="uc-piece"><rect width="200" height="90"/><path d="M0 18H200M15 18V90M100 18V90M185 18V90"/></g>
+    <g id="uc-cabinet" class="uc-piece"><rect width="120" height="60"/><path d="M0 60L60 20L120 60M60 0V60"/></g>
+  </defs></svg>
+  <div class="uc-stage">
+    <svg class="uc-environment" viewBox="0 0 1300 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor"><path stroke-width="5" d="M-120 170H170V-100M170 60H690L785 155V330M1380 630H1090V960M1090 775H715V705H605"/><path d="M-60 184H185V74H684L771 161V330M20 60V200M-20 472H1360M140 710L1000 -40M816 940V-70M930 630H1090V470A160 160 0 0 0 930 630"/><circle cx="185" cy="74" r="180" stroke-dasharray="6 9"/></g></svg>
+    <div class="uc-sweep" aria-hidden="true"></div>
+    <div class="uc-inner">
+      <div class="uc-heading"><h2 id="uc-title" data-en="Know what fits before you move a single piece">افهم ما يناسب غرفتك قبل أن تنقل أي قطعة</h2>
+        <p data-en="Pick a question to see, on the plan, how many centimetres a piece needs and how much room is left to move.">اختر سؤالًا لترى على المخطط كم سنتيمترًا تحتاجه القطعة، وما يتبقى من مساحة للحركة.</p>
+      </div>
+      <div class="uc-progress" role="tablist" aria-labelledby="uc-title">
+        <button type="button" role="tab" id="uc-tab-1" aria-controls="uc-panel-1" aria-selected="true" tabindex="0">كم يبقى للممر؟</button>
+        <button type="button" role="tab" id="uc-tab-2" aria-controls="uc-panel-2" aria-selected="false" tabindex="-1">هل تعيق الأريكة فتح الباب؟</button>
+        <button type="button" role="tab" id="uc-tab-3" aria-controls="uc-panel-3" aria-selected="false" tabindex="-1">هل تتّسع المساحة للخزانة؟</button>
+      </div>
+      <div class="uc-chapters">
+        <article class="uc-chapter" role="tabpanel" id="uc-panel-1" aria-labelledby="uc-tab-1" tabindex="0">
+          <div class="uc-copy"><h3>ممرّ بعرض ١٠٢ سم</h3><p>في غرفة أبعادها ٤٨٠ × ٣٣٠ سم، يترك هذا التوزيع ممرًّا أمام السرير. تحدّد الخطوط المائلة مساحته.</p></div>
+          <figure class="uc-sheet"><svg viewBox="-61 -64 575 463" role="img" aria-label="غرفة نوم بمقاس ٤٨٠ × ٣٣٠ سم، فيها سرير وخزانة ومكتب وممر مفتوح.">
+          <rect width="480" height="330" class="uc-floor"/>
+          <path class="uc-trace" d="M90 330H480V0H356 M226 0H0V330" pathLength="1"/>
+          <g class="uc-openings"><use href="#uc-window"/><path class="uc-door" d="M0 240V330M0 240A90 90 0 0 1 90 330"/></g>
+          <g class="uc-room-rules"><use href="#uc-room-dims"/></g>
+          <path class="uc-lane" d="M95 319V217H298V319Z" fill="url(#uc-hatch)"/>
+          <g class="uc-place"><use href="#uc-bed" x="20" y="9"/></g>
+          <g class="uc-place"><use href="#uc-cabinet" transform="translate(466 314) rotate(180) scale(1.5 1)"/></g>
+          <g class="uc-place"><use href="#uc-desk" x="237" y="9"/></g>
+          </svg><figcaption class="uc-verdict chamfer"><span aria-hidden="true">✓</span> كل قطعة في مكانها · الممر حر</figcaption></figure>
+        </article>
+        <article class="uc-chapter" role="tabpanel" id="uc-panel-2" aria-labelledby="uc-tab-2" tabindex="0">
+          <div class="uc-copy"><h3>من ١٢ إلى ٦٢ سم</h3><p>بإزاحة الأريكة ٤٠ سم، يتّسع الفراغ بين طرف الباب وقائمه عند الفتح.</p></div>
+          <figure class="uc-sheet"><svg viewBox="-61 -64 575 463" role="img" aria-label="بعد إزاحة الكنبة ٤٠ سم، يتسع الفراغ بين طرف الباب والقائم من ١٢ إلى ٦٢ سم.">
+          <rect width="480" height="330" class="uc-floor"/><use href="#uc-wall"/><use href="#uc-window"/><use href="#uc-room-dims"/>
+          <use href="#uc-desk" x="320" y="12"/>
+          <g class="uc-piece"><rect x="200" y="94" width="120" height="60"/></g>
+          <g class="uc-shift"><use href="#uc-sofa" x="105" y="200"/></g>
+          <g clip-path="url(#uc-swing-zone)"><rect class="uc-shift" x="105" y="200" width="200" height="90" fill="url(#uc-warning-hatch)"/></g>
+          <path class="uc-swing" d="M0 240A90 90 0 0 1 90 330" fill="none" stroke-dasharray="5 4"/>
+          <path class="uc-leaf" d="M0 330H90" transform="rotate(-71.87 0 330)"/>
+          <g class="uc-measure"><path class="uc-gap" d="M28 347H90M28 340V354M90 340V354"/><text class="uc-gap-value" x="58" y="377">62 cm</text></g>
+          </svg><figcaption class="uc-verdict chamfer"><span aria-hidden="true">✓</span> الباب يفتح · الممر أوسع</figcaption></figure>
+        </article>
+        <article class="uc-chapter" role="tabpanel" id="uc-panel-3" aria-labelledby="uc-tab-3" tabindex="0">
+          <div class="uc-copy"><h3>يتبقّى ٢٠ سم على الجدار</h3><p>عرض الخزانة ١٢٠ سم وطول الجدار المتاح ١٤٠ سم. وتحتاج كل ضلفة إلى ٦٠ سم أمامها لتفتح.</p></div>
+          <figure class="uc-sheet"><svg viewBox="-24 -53 354 255" role="img" aria-label="خزانة بعرض ١٢٠ وعمق ٦٠ سم على جدار متاح طوله ١٤٠ سم، مع قوسي فتح الضلفتين.">
+          <path class="uc-floor" d="M0 0H280V180H0Z"/>
+          <path class="uc-zoom-wall" d="M0 167V0H280V167"/>
+          <g class="uc-measure"><path d="M140 -8V-35M280 -8V-35M140 -24H178M242 -24H280M137 -21l6 -6m134 6l6 -6"/><text x="210" y="-20">140 cm</text></g>
+          <g class="uc-piece"><rect x="8" y="3" width="132" height="60"/><path d="M8 63L74 27L140 63M74 3V63"/></g>
+          <g class="uc-doors"><path d="M150 63V123A60 60 0 0 0 210 63A60 60 0 0 0 270 123V63" fill="url(#uc-hatch)"/></g>
+          <g class="uc-drag"><use href="#uc-cabinet" x="150" y="3"/>
+            <g class="uc-measure"><path d="M150 127V145M270 127V145M150 140H181M239 140H270"/><text x="210" y="144">120 cm</text></g></g>
+          <g clip-path="url(#uc-fixed-cabinet)"><rect class="uc-drag" x="150" y="3" width="120" height="60" fill="url(#uc-warning-hatch)"/></g>
+          <g class="uc-measure"><path d="M287 3H302M287 63H302M297 3V63"/><text transform="translate(313 33) rotate(-90)">60 cm</text></g>
+          </svg><figcaption class="uc-verdict chamfer"><span aria-hidden="true">✓</span> الخزانة تتّسع · الضلفتان تفتحان</figcaption></figure>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+

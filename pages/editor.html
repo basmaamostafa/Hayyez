@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Room editor | Hayyez">محرر الغرفة | حيز</title>
+  <link rel="icon" href="../assets/brand/symbol_c3_light.svg">
+  <link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/system.css"><link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editor.css"><script type="module" src="../js/editor/app.js"></script>
+</head>
+<body class="product spatial" data-page="editor" data-no-shell>
+<a class="skip" href="#plan-stage" data-en="Skip to floor plan">انتقل إلى المخطط</a>
+<header class="ed-bar">
+  <a class="lockup" href="../index.html" aria-label="حيز، الرئيسية" data-en-aria="Hayyez home"><img src="../assets/brand/symbol_c3_light.svg" alt=""><b><span data-en="Hayyez">حيز</span><small lang="en">HAYYEZ</small></b></a>
+  <div class="ed-title"><h1 id="room-name"></h1><span id="save-state" role="status"></span></div>
+  <div class="ed-group history"><button data-act="undo" aria-label="تراجع" data-en-aria="Undo" title="تراجع (Ctrl+Z)" data-en-title="Undo (Ctrl+Z)"></button><button data-act="redo" aria-label="إعادة" data-en-aria="Redo" title="إعادة (Ctrl+Y)" data-en-title="Redo (Ctrl+Y)"></button></div>
+  <div class="ed-modes" aria-label="عرض الغرفة" data-en-aria="Room view"><button data-act="plan" aria-pressed="true"><span data-en="Plan">مخطط</span> <bdi data-en="2D">٢D</bdi></button><button data-act="iso" aria-pressed="false"><span data-en="View">منظور</span> <bdi data-en="3D">٣D</bdi></button></div>
+  <div class="ed-top-actions"><button id="language" data-act="language" aria-label="التبديل إلى الإنجليزية" data-en-aria="Switch to Arabic" data-en="AR">EN</button><button id="units" data-act="units" title="تبديل وحدة القياس" data-en-title="Switch units"></button><button id="arrangements" data-act="arrangements" data-en="Arrangements">ترتيبات</button><button id="save" class="ed-primary" data-act="save" data-en="Save">حفظ</button><button id="help" data-act="help" aria-label="المساعدة" data-en-aria="Help" title="المساعدة" data-en-title="Help" data-en="?">؟</button><a id="account" aria-label="الحساب" data-en-aria="Account" title="الحساب" data-en-title="Account"></a><a id="exit" aria-label="إغلاق المحرر" data-en-aria="Close editor" title="إغلاق المحرر" data-en-title="Close editor"></a></div>
+</header>
+<main class="ed-work" id="main">
+  <aside class="ed-library ed-panel" id="catalog" aria-labelledby="lib-title">
+    <h2 id="lib-title" data-en="Item library">مكتبة العناصر</h2>
+    <div class="ed-filter"><button data-filter="furniture" aria-pressed="true" data-en="Furniture">الأثاث</button><button data-filter="fixed" aria-pressed="false" data-en="Fixed elements">العناصر الثابتة</button></div>
+    <div id="items"></div><button id="add-reference" data-act="add-reference" data-en="Add from a reference">إضافة قطعة من مرجع</button>
+  </aside>
+  <section class="ed-stage" id="plan-stage" aria-label="مساحة التخطيط" data-en-aria="Planning workspace" tabindex="0">
+    <div class="ed-sheet-heading"><h2 id="view-title" data-en="Floor plan">المخطط الأفقي</h2><span id="room-area"></span></div>
+    <div id="viewport"><div id="sheet"></div></div>
+    <div class="ed-camera" dir="ltr"><button data-act="fit" aria-label="ملاءمة المخطط" data-en-aria="Fit to view" title="ملاءمة المخطط" data-en-title="Fit to view"></button><button data-act="zoom-out" aria-label="تصغير" data-en-aria="Zoom out" title="تصغير" data-en-title="Zoom out">−</button><output id="zoom" data-en="100%">١٠٠٪</output><button data-act="zoom-in" aria-label="تكبير" data-en-aria="Zoom in" title="تكبير" data-en-title="Zoom in">+</button><button data-act="pan" aria-label="تحريك مساحة العرض" data-en-aria="Pan workspace" title="تحريك مساحة العرض" data-en-title="Pan workspace" aria-pressed="false"></button></div>
+    <button class="ed-mini" data-act="swap"><span id="mini-art"></span><span id="mini-caption"></span></button>
+  </section>
+  <aside class="ed-inspector ed-panel" id="inspector" aria-label="خصائص الغرفة والعناصر" data-en-aria="Room and piece properties">
+    <h2 data-en="Properties">الخصائص</h2><div class="ed-filter"><button data-scope="piece" data-en="Piece">العنصر</button><button data-scope="room" data-en="Room">الغرفة</button></div>
+    <div id="properties"></div><section id="advice" aria-labelledby="advice-title"><h3 id="advice-title" data-en="Room check">فحص المساحة</h3><div id="feedback"></div></section>
+  </aside>
+</main>
+<nav class="ed-mobile" aria-label="أدوات المحرر" data-en-aria="Editor tools"><button data-panel="catalog" data-en="Library">المكتبة</button><button data-panel="plan-stage" data-en="Plan">المخطط</button><button data-panel="inspector" data-en="Properties">الخصائص</button></nav>
+<div id="toast" role="status"></div>
+</body></html>
