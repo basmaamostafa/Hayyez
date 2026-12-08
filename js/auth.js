@@ -1,15 +1,17 @@
 import { toast, soon } from './pages/dialog.js';
-import { guestId, projectKey, endGuest, currentId, profiles, profileKey, rememberKey, sessionKey, phrase } from './nav.js';
+import { currentId, profiles, profileKey, rememberKey, sessionKey, phrase } from './nav.js';
+import { hashPassword } from './account.js';
+/* Browser-local demo accounts (Namakken MVP). Nothing leaves the browser; this is not a production sign-in. */
 const form=document.querySelector('#entry'), fields=form.elements;
 const submit=document.querySelector('#submit-entry'), eye=document.querySelector('#eye');
 const query=new URLSearchParams(location.search);
 function destination() {
   const next=query.get('next');
-  const target=new URL('./'+(['project','room-setup','editor','layouts'].includes(next)?next:'projects')+'.html',location.href);
+  const target=new URL('./'+(['project','room-setup','editor'].includes(next)?next:'projects')+'.html',location.href);
   for(const name of ['p','r','l','intent','draft','new'])if(query.has(name))target.searchParams.set(name,query.get(name));
   return target;
 }
-if(profiles()[currentId()])location.replace(destination());
+if(currentId())location.replace(destination());
 let creating=false;
 function error(field,message) {
   fields[field].setAttribute('aria-invalid',String(Boolean(message)));
@@ -17,7 +19,6 @@ function error(field,message) {
 }
 function setMode(create) {
   creating=create;
-  document.querySelector('#carry-projects').hidden=!(create && currentId()===guestId && JSON.parse(sessionStorage.getItem(projectKey(guestId))||'[]').length);
   document.querySelector('.auth-layout').classList.toggle('creating',create);
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='create')===create)));
   fields.name.disabled=!create; fields.name.required=create;fields.name.closest('label').hidden=!create;
@@ -25,16 +26,13 @@ function setMode(create) {
   fields.password.autocomplete=create?'new-password':'current-password';
   document.querySelector('#auth-title').textContent=create?phrase('إنشاء حساب','Create an account'):phrase('تسجيل الدخول','Sign in');
   submit.textContent=create?phrase('إنشاء حساب','Create account'):phrase('دخول','Sign in');
-  document.querySelector('#door-caption').textContent=create?phrase('افتح الباب لمساحة جديدة.','Open the door to a new space.'):phrase('عُد إلى مساحتك.','Step back into your space.');
+  /* both tabs open the door: returning visitors find it already open, new ones see it open onto a new space */
+  document.querySelector('#door-caption').textContent=create?phrase('ادخل، وابدأ مساحة جديدة.','Come in and start a new space.'):phrase('أهلًا بعودتك، مساحتك بانتظارك.','Welcome back. Your space is waiting.');
   for(const field of ['email','password','name'])error(field,'');
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode==='create'));
 setMode(query.get('mode')==='create');
-document.querySelector('.guest-link').onclick=e=>{
-  e.preventDefault();
-  sessionStorage.setItem(sessionKey,guestId);
-  location.assign(destination());
-};
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.auth-layout').classList.add('is-open')));
 document.querySelector('.mode-switch').setAttribute('aria-label',phrase('الحساب','Account'));
 document.querySelector('.providers').setAttribute('aria-label',phrase('طرق تسجيل الدخول','Sign-in options'));
 eye.setAttribute('aria-label',phrase('إظهار كلمة المرور','Show password'));
@@ -45,7 +43,7 @@ eye.onclick=()=>{
   eye.setAttribute('aria-label',show?phrase('إخفاء كلمة المرور','Hide password'):phrase('إظهار كلمة المرور','Show password'));
 };
 document.querySelector('#forgot').onclick=()=>soon('استعادة كلمة المرور');
-document.querySelectorAll('[data-provider]').forEach(b=>b.onclick=()=>toast('الدخول عبر '+b.dataset.provider+' قيد التطوير. يمكنك الدخول بالبريد الإلكتروني أو المتابعة كضيف.',{tone:'soon',duration:5200}));
+document.querySelectorAll('[data-provider]').forEach(b=>b.onclick=()=>toast('الدخول عبر '+b.dataset.provider+' قيد التطوير. يمكنك الدخول بالبريد الإلكتروني.',{tone:'soon',duration:5200}));
 form.oninput=e=>{if(['name','email','password'].includes(e.target.name))error(e.target.name,'')};
 form.onsubmit=async e=>{
   e.preventDefault();
@@ -60,21 +58,13 @@ form.onsubmit=async e=>{
     const all=profiles(), existing=Object.entries(all).find(([,p])=>p.email.toLowerCase()===email);
     if(creating && existing){error('email',phrase('هذا البريد مسجّل بالفعل.','This email is already registered.'));fields.email.focus();return}
     const salt=creating?crypto.randomUUID():existing?.[1].salt;
-    const encoder=new TextEncoder();
-    const key=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits']);
-    const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',salt:encoder.encode(salt||''),iterations:100000,hash:'SHA-256'},key,256);
-    const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+    const hash=await hashPassword(password,salt||'');
     if(!creating && hash!==existing?.[1].hash){error('password',phrase('تحقّق من البريد وكلمة المرور.','Check your email and password.'));fields.password.focus();return}
     const id=creating?crypto.randomUUID():existing[0];
-    if(creating && currentId()===guestId && fields.carry.checked){
-      localStorage.setItem(projectKey(id),sessionStorage.getItem(projectKey(guestId))||'[]');
-    }
-    if(creating){all[id]={name,email,hash,salt,unit:'cm',lang:localStorage.getItem('hayyez.lang')||'ar'};localStorage.setItem(profileKey,JSON.stringify(all))}
-    if(currentId()===guestId)endGuest();
+    if(creating){all[id]={name,email,hash,salt,unit:'cm',lang:'ar'};localStorage.setItem(profileKey,JSON.stringify(all))}
     sessionStorage.setItem(sessionKey,id);
     if(fields.remember.checked)localStorage.setItem(rememberKey,id);else localStorage.removeItem(rememberKey);
     location.assign(destination());
   } catch {document.querySelector('#entry-status').textContent=phrase('تعذّر فتح الحساب. حاول مجددًا.','Unable to open the account. Try again.')}
   finally {submit.disabled=false}
-};// "Try as a guest" links from the landing page open a fresh guest session directly.
-if(query.get('guest')==='1'){sessionStorage.setItem(sessionKey,guestId);location.replace(destination());}
+};

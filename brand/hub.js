@@ -1,0 +1,251 @@
+// HAYYEZ Brand Hub — one chapter at a time, direct selection, previous/next,
+// architectural wipe between chapters. No dependencies.
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const chapters = $$('.ch');
+const arabic = n => new Intl.NumberFormat('ar-u-nu-latn', { minimumIntegerDigits: 2 }).format(n);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const wipe = $('.wipe');
+let current = -1, busy = false;
+
+/* Latin-only snippets read left to right inside the Arabic flow */
+$$('.lt').forEach(el => { if (!/[\u0600-\u06FF]/.test(el.textContent)) el.dir = 'ltr'; });
+
+/* chapter rail + cover index */
+const rail = $('#rail-list'), coverIndex = $('.cover-index');
+chapters.forEach((ch, i) => {
+  ch.querySelectorAll('[data-r]').forEach((el, k) => el.style.setProperty('--i', k));
+  const li = document.createElement('li');
+  li.innerHTML = `<button type="button" data-go="${i}"><span class="n">${arabic(i)}</span><span class="t">${ch.dataset.title}</span></button>`;
+  rail.append(li);
+  if (i) {
+    const item = document.createElement('li');
+    item.innerHTML = `<button type="button" data-go="${i}"><span class="lt">${arabic(i)}</span>${ch.dataset.title}</button>`;
+    coverIndex.append(item);
+  }
+});
+
+function setChrome(i) {
+  const ch = chapters[i];
+  document.body.classList.toggle('dark', ch.classList.contains('ch-cover'));
+  $$('.rail li button').forEach((b, k) => {
+    b.toggleAttribute('aria-current', k === i);
+    if (k === i) b.setAttribute('aria-current', 'true');
+    b.classList.toggle('done', k < i);
+  });
+  $('.rail-now').textContent = arabic(i) + ' · ' + ch.dataset.title;
+  $('.p-num').textContent = arabic(i) + ' / ' + arabic(chapters.length - 1);
+  $('.p-bar').style.setProperty('--p', (i / (chapters.length - 1)) * 100 + '%');
+  $('.p-title').textContent = chapters[i + 1] ? 'التالي: ' + chapters[i + 1].dataset.title : 'نهاية الدليل';
+  $('[data-prev].nav-btn').disabled = i === 0;
+  $('.nav-btn.next').disabled = i === chapters.length - 1;
+  document.title = (i ? ch.dataset.title + ' · ' : '') + 'حيز — دليل الهوية البصرية';
+  $('#announce').textContent = 'الفصل ' + arabic(i) + ': ' + ch.dataset.title;
+}
+
+function show(i) {
+  chapters.forEach((ch, k) => {
+    const on = k === i;
+    ch.classList.toggle('is-active', on);
+    ch.classList.remove('is-in');
+    ch.toggleAttribute('inert', !on);
+    ch.setAttribute('aria-hidden', String(!on));
+  });
+  const ch = chapters[i];
+  ch.scrollTop = 0;
+  setChrome(i);
+  requestAnimationFrame(() => requestAnimationFrame(() => ch.classList.add('is-in')));
+  if (ch.id === 'logo') layersReset();
+}
+
+async function go(i, { push = true, focus = false } = {}) {
+  i = Math.max(0, Math.min(chapters.length - 1, i));
+  if (i === current || busy) return;
+  const forward = i > current, first = current === -1;
+  busy = true;
+  if (!first && !reduce.matches) {
+    // RTL: forward travels right → left. A chamfered navy plane crosses the stage.
+    const from = forward ? 'polygon(100% 0,100% 0,100% 100%,100% 100%)' : 'polygon(0 0,0 0,0 100%,0 100%)';
+    const full = 'polygon(-20% 0,120% 0,120% 100%,-20% 100%)';
+    const to = forward ? 'polygon(0 0,0 0,0 100%,0 100%)' : 'polygon(100% 0,100% 0,100% 100%,100% 100%)';
+    const mid = forward ? 'polygon(-8% 0,100% 0,100% 100%,0 100%)' : 'polygon(0 0,108% 0,100% 100%,0 100%)';
+    await wipe.animate([{ clipPath: from }, { clipPath: mid, offset: .7 }, { clipPath: full }], { duration: 420, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' }).finished;
+    show(i);
+    current = i;
+    await wipe.animate([{ clipPath: full }, { clipPath: to }], { duration: 460, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished;
+  } else {
+    show(i);
+    current = i;
+  }
+  if (push) history.replaceState(null, '', '#' + chapters[i].id);
+  if (focus) $('#stage').focus({ preventScroll: true });
+  busy = false;
+}
+const step = d => go(current + d);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-next],[data-prev]');
+  if (!t) return;
+  if (t.matches('a')) e.preventDefault();
+  if (t.hasAttribute('data-go')) { go(+t.dataset.go, { focus: true }); closeRail(); }
+  else step(t.hasAttribute('data-next') ? 1 : -1);
+});
+
+/* keyboard: arrows follow the reading direction (RTL) */
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,[contenteditable=true],[role=tablist],[role=radiogroup],.ui-plan')) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const map = { ArrowLeft: 1, ArrowRight: -1, PageDown: 1, PageUp: -1 };
+  if (e.key === 'Home') { e.preventDefault(); go(0); }
+  else if (e.key === 'End') { e.preventDefault(); go(chapters.length - 1); }
+  else if (map[e.key]) { e.preventDefault(); step(map[e.key]); }
+  if (e.key === 'Escape') closeRail();
+});
+
+/* wheel: one gesture = one chapter, unless the chapter itself scrolls */
+let wheelLock = 0, wheelSum = 0;
+addEventListener('wheel', e => {
+  const ch = chapters[current];
+  if (ch.scrollHeight > ch.clientHeight + 2) {
+    const atEnd = ch.scrollTop + ch.clientHeight >= ch.scrollHeight - 2, atTop = ch.scrollTop <= 0;
+    if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
+  }
+  const now = performance.now();
+  if (now < wheelLock) return;
+  wheelSum += e.deltaY;
+  if (Math.abs(wheelSum) > 60) { step(wheelSum > 0 ? 1 : -1); wheelSum = 0; wheelLock = now + 1100; }
+}, { passive: true });
+
+/* touch: horizontal swipe on touch screens */
+let tx = 0, ty = 0;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !e.target.closest('.car-track,.tabs,input')) step(dx > 0 ? 1 : -1);
+}, { passive: true });
+
+/* mobile chapter menu */
+const railEl = $('.rail'), railToggle = $('.rail-toggle');
+function closeRail() { railEl.classList.remove('open'); railToggle.setAttribute('aria-expanded', 'false'); }
+railToggle.onclick = () => { const open = !railEl.classList.contains('open'); railEl.classList.toggle('open', open); railToggle.setAttribute('aria-expanded', String(open)); };
+document.addEventListener('pointerdown', e => { if (!railEl.contains(e.target)) closeRail(); });
+
+addEventListener('hashchange', () => {
+  const i = chapters.findIndex(c => '#' + c.id === location.hash);
+  if (i >= 0) go(i, { push: false });
+});
+
+/* colour: copy hex */
+const copied = $('.copied');
+let copyTimer;
+$$('[data-hex]').forEach(b => b.addEventListener('click', async () => {
+  const hex = b.dataset.hex;
+  try { await navigator.clipboard.writeText(hex); copied.textContent = 'نُسخ ' + hex; }
+  catch { copied.textContent = hex; }
+  copied.classList.add('on'); clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => copied.classList.remove('on'), 1600);
+}));
+
+/* typography */
+const specimen = $('#specimen');
+$$('.ch-type .seg button').forEach(b => b.addEventListener('click', () => {
+  $$('.ch-type .seg button').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+  specimen.style.setProperty('--w', b.dataset.w);
+}));
+$('#type-size').addEventListener('input', e => specimen.style.setProperty('--s', e.target.value));
+specimen.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); specimen.blur(); } });
+specimen.addEventListener('blur', () => { if (!specimen.textContent.trim()) specimen.textContent = 'حيز'; });
+
+/* radiogroups: arrow keys move the checked option */
+$$('[role=radiogroup]').forEach(group => {
+  const opts = $$('[role=radio]', group);
+  const sync = () => opts.forEach(o => o.tabIndex = o.getAttribute('aria-checked') === 'true' ? 0 : -1);
+  sync();
+  group.addEventListener('click', e => { const o = e.target.closest('[role=radio]'); if (!o) return; opts.forEach(x => x.setAttribute('aria-checked', String(x === o))); sync(); });
+  group.addEventListener('keydown', e => {
+    const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
+    e.preventDefault();
+    const i = opts.findIndex(o => o.getAttribute('aria-checked') === 'true');
+    const next = opts[(i + d + opts.length) % opts.length]; next.click(); next.focus();
+  });
+});
+
+/* logo construction layers */
+const grid = $('.ly-grid'), u = 160 / 12;
+let gridMarkup = '';
+for (let x = 0; x <= 12; x++) gridMarkup += `<path d="M${x * u} -6V116"/>`;
+for (let y = 0; y <= 8.25; y += 1) gridMarkup += `<path d="M-6 ${y * u}H166"/>`;
+gridMarkup += `<path d="M-6 110H166"/>`;
+grid.innerHTML = gridMarkup;
+const notes = {
+  grid: 'وحدة واحدة تساوي سماكة الخط: <bdi dir="ltr">u = 13.33</bdi> في ملف الرمز.',
+  dims: 'عرض الرمز <bdi dir="ltr">12u</bdi> وارتفاعه <bdi dir="ltr">8.25u</bdi>، ولا تتغيّر النسبة أبدًا.',
+  chamfer: 'زاوية واحدة مشطوبة بـ <bdi dir="ltr">45°</bdi> ومقاسها <bdi dir="ltr">2.25u</bdi>، والحافة الداخلية موازية لها.',
+  gap: 'يبدأ ساق H على بعد <bdi dir="ltr">3u</bdi> من الأعلى، فتبقى فجوة <bdi dir="ltr">2u</bdi> تحت الحد. لا تصلها أبدًا.',
+  clear: 'مساحة أمان <bdi dir="ltr">2u</bdi> من كل جانب، لا يدخلها نص ولا صورة.'
+};
+const toggles = $$('[data-layer]'), note = $('.logo-note');
+function setLayer(name, on) {
+  $('.ly-' + name).classList.toggle('on', on);
+  $(`[data-layer=${name}]`).setAttribute('aria-pressed', String(on));
+}
+function layersReset() { toggles.forEach(t => setLayer(t.dataset.layer, t.dataset.layer === 'grid')); note.innerHTML = notes.grid; }
+toggles.forEach(t => t.addEventListener('click', () => {
+  const on = t.getAttribute('aria-pressed') !== 'true';
+  setLayer(t.dataset.layer, on);
+  if (on) note.innerHTML = notes[t.dataset.layer];
+}));
+$('[data-replay]').addEventListener('click', () => {
+  const ch = $('#logo'); ch.classList.remove('is-in'); void ch.offsetWidth; ch.classList.add('is-in');
+});
+
+/* UI fragment */
+const toast = $('.ui-toast');
+let toastTimer;
+$$('[data-ui-toast]').forEach(b => b.addEventListener('click', () => {
+  toast.textContent = b.dataset.uiToast; toast.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 2000);
+}));
+$$('.ui-tools button').forEach(b => b.addEventListener('click', () => $$('.ui-tools button').forEach(x => x.setAttribute('aria-pressed', String(x === b)))));
+const warn = $('.ui-warn');
+$$('[data-piece]').forEach(p => {
+  const pick = () => {
+    $$('[data-piece]').forEach(x => x.classList.toggle('sel', x === p));
+    warn.hidden = p !== $$('[data-piece]')[0];
+    $('.ui-inspect h3').textContent = p.getAttribute('aria-label').split('،')[0];
+  };
+  p.addEventListener('click', pick);
+  p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+});
+
+/* tabs (social + applications) */
+$$('[role=tablist]').forEach(list => {
+  const tabs = $$('[role=tab]', list);
+  const select = t => tabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+    const panel = document.getElementById(x.getAttribute('aria-controls'));
+    panel.hidden = !on;
+    if (on) panel.querySelectorAll('[data-r]').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+  });
+  list.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) select(t); });
+  list.addEventListener('keydown', e => {
+    const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
+    e.preventDefault();
+    const i = tabs.indexOf(document.activeElement);
+    const next = tabs[(i + d + tabs.length) % tabs.length]; select(next); next.focus();
+  });
+});
+
+/* carousel */
+const track = $('.car-track'), dots = $$('.car-dots i');
+let slide = 0;
+$$('[data-car]').forEach(b => b.addEventListener('click', () => {
+  slide = (slide + +b.dataset.car + dots.length) % dots.length;
+  [...track.children].forEach(s => s.style.transform = `translateX(${slide * 100}%)`);
+  dots.forEach((d, i) => d.classList.toggle('on', i === slide));
+}));
+
+/* start */
+const start = chapters.findIndex(c => '#' + c.id === location.hash);
+go(start >= 0 ? start : 0, { push: false });

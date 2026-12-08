@@ -50,15 +50,7 @@ export function normalizeRoom(raw={},layout) {
   return room;
 }
 
-export function guestRoom() {
-  const place=(type,x,y,w,d,angle=0)=>({...makePiece(type),id:'guest-'+type,x,y,w,d,angle});
-  return {id:'guest-room',name:'غرفة النوم',w:480,d:350,shape:'rectangle',layouts:[],pieces:[
-    place('bed',45,18,160,200),place('nightstand',220,18,45,45),
-    place('wardrobe',52,286,155,60,180),place('desk',401,53,65,140,90),
-    place('chair',343,100,44,44,270),place('plant',283,27,46,46),
-    place('window',270,0,120,8),place('door',395,265,85,85,180)
-  ]};
-}
+
 export function rotatePiece(p,delta=90) {
   if(quarter(delta)%180)[p.w,p.d]=[p.d,p.w];
   p.angle=quarter((p.angle||0)+delta);

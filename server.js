@@ -9,8 +9,8 @@ const longCache = new Set(['.woff2','.webp','.png','.svg']);
 http.createServer(async (req,res) => {
   try {
     const path = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-    if (!/^\/([\w-]+\.html|(?:assets|css|js|vendor|parts|pages)\/[\w./-]+)?$/.test(path) || path.includes('..')) throw Error();
-    const file = path === '/' ? '/index.html' : path;
+    if (!/^\/([\w-]+\.html|(?:assets|css|js|vendor|parts|pages|brand)\/[\w./-]*)?$/.test(path) || path.includes('..')) throw Error();
+    const file = path.endsWith('/') ? path + 'index.html' : path;
     const ext = extname(file);
     let data = await readFile(new URL('.' + file, import.meta.url));
     const headers = {'Content-Type':types[ext] || 'application/octet-stream',

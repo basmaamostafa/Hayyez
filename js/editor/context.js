@@ -1,13 +1,11 @@
-import { guestId, projectKey, currentId, profiles, phrase as t } from '../nav.js';
-import { normalizeRoom, guestRoom, area, formatNumber as num } from './model.js';
+import { projectKey, currentId, profiles, phrase as t } from '../nav.js';
+import { normalizeRoom, area, formatNumber as num } from './model.js';
 import { thumbnail } from './graphics.js';
 import { openDialog as sharedDialog, escapeHTML } from '../pages/dialog.js';
 
-const guestKey = 'hayyez.editor.guest.v1';
 const tourKey = 'hayyez.editor.tour.v1';
 const $ = selector => document.querySelector(selector);
-const storageFor=key=>key===guestKey || key===projectKey(guestId)?sessionStorage:localStorage;
-const read = (key, fallback) => JSON.parse(storageFor(key).getItem(key) || 'null') ?? fallback;
+const read = (key, fallback) => JSON.parse(localStorage.getItem(key) || 'null') ?? fallback;
 export function editorDialog(options) {
   const submit = options.onSubmit;
   const dialog = sharedDialog({...options, async onSubmit(data, dialog) {
@@ -50,37 +48,37 @@ function geometry(room) {
 export function loadContext() {
   const query = new URLSearchParams(location.search);
   const userId = currentId();
-  const user = userId===guestId?{}:profiles()[userId];
+  const user = userId && profiles()[userId];
   const key = projectKey(userId);
   const project = user && read(key, []).find(p => p.id === query.get('p'));
   const personal = project?.rooms.find(r => r.id === query.get('r'));
-  // No demo room: the editor only opens a room the visitor created.
-  if(!personal){location.replace(userId&&(userId===guestId||user)?page('projects'):page('signin',{next:'projects'}));return null;}
-  const room = personal || read(guestKey, null) || guestRoom();
+  // The editor only opens a room that belongs to the signed-in account.
+  if(!personal){location.replace(user?page('projects'):page('signin',{next:'projects'}));return null;}
+  const room = personal;
   const layouts = room.layouts || [];
   const requested = layouts.find(l => l.id === query.get('l'));
   const resume = !requested || requested.id === room.activeLayout;
   const layout = requested || layouts.find(l => l.id === room.activeLayout) || (!room.draft && layouts[0]);
   const snapshot = (resume && room.draft) || layout;
   const model = normalizeRoom({...room, ...(snapshot?.w ? geometry(snapshot) : {}), name:room.name}, snapshot || undefined);
-  model.name = !personal && room.id==='guest-room' ? t('غرفة النوم','Bedroom') : room.name;
+  model.name = room.name;
   model.id = room.id;
   model.references = room.references || [];
   return {
     model, name:model.name, roomId:room.id, projectId:project?.id, projectName:project?.name,
-    guest:!personal, key, activeId:layout?.id || null, draft:!!(resume && room.draft), unit:user?.unit || 'cm',
-    closeURL:personal ? page('project', {p:project.id}) : '../index.html',
-    accountURL:user ? page('account') : page('signin', {next:'projects'})
+    key, activeId:layout?.id || null, draft:!!(resume && room.draft), unit:user?.unit || 'cm',
+    closeURL:page('project', {p:project.id}),
+    accountURL:page('projects')
   };
 }
 
 function repository(ctx) {
   const find = projects => projects.find(p => p.id === ctx.projectId)?.rooms.find(r => r.id === ctx.roomId);
   return {
-    get() { return ctx.guest ? read(guestKey, null) || guestRoom() : find(read(ctx.key, [])); },
+    get() { return find(read(ctx.key, [])); },
     change(update) {
-      const projects = ctx.guest ? null : read(ctx.key, []);
-      const room = ctx.guest ? read(guestKey, null) || guestRoom() : find(projects);
+      const projects = read(ctx.key, []);
+      const room = find(projects);
       if (!room) throw new Error('missing room');
       room.layouts ||= [];
       // Older arrangements stored pieces only. Preserve their dimensions
@@ -93,7 +91,7 @@ function repository(ctx) {
         delete room.door; delete room.window; delete room.column;
       }
       update(room);
-      storageFor(ctx.guest ? guestKey : ctx.key).setItem(ctx.guest ? guestKey : ctx.key, JSON.stringify(ctx.guest ? room : projects));
+      localStorage.setItem(ctx.key, JSON.stringify(projects));
     }
   };
 }
@@ -113,7 +111,7 @@ const howTo = [
 ];
 const faq = [
   [t('كيف أحتفظ بأكثر من ترتيب؟','How do I keep more than one layout?'),t('احفظ الخيار الأول، ثم عدّل مواضع القطع واختر «ترتيبات» ثم «حفظ كترتيب جديد».','Save the first layout, move your pieces, then open Arrangements and select Save as new arrangement.')],
-  [t('أين أجد غرفتي لاحقًا؟','Where can I find my room later?'),t('افتح المشروع ثم الغرفة في المتصفح نفسه. تبقى ترتيبات غرفة الاستكشاف منفصلة عن مشروعاتك.','Open the project and room in the same browser. Demo room arrangements are stored separately from your projects.')],
+  [t('أين أجد غرفتي لاحقًا؟','Where can I find my room later?'),t('سجّل الدخول في المتصفح نفسه، ثم افتح «مشاريعي» واختر المشروع والغرفة.','Sign in on the same browser, open My projects, then choose the project and room.')],
   [t('لماذا تعذّرت إضافة قطعة؟','Why could I not add a piece?'),t('قد لا تتّسع لها المساحة المتاحة أو قد تعيق فتح الباب. غيّر مواضع القطع أو احذف إحداها ثم أعد المحاولة.','The piece may be too large or block a door. Move or remove another piece and try again.')],
   [t('كيف تُحسب الاقتراحات؟','How are positions suggested?'),t('تعتمد الاقتراحات على قياسات المخطط ومواضع القطع والفتحات. راجع قياسات الغرفة على أرض الواقع قبل نقل الأثاث.','Suggestions use room measurements, furniture positions and openings. Check the actual measurements before moving furniture.')]
 ];
@@ -122,7 +120,7 @@ export function mountContext(ctx, {getModel, replaceModel, toast}) {
   const repo = repository(ctx);
   let dirty = false, timer, pop, anchor, step = -1, finishFocus, activeId = ctx.activeId;
   const status = message => {const el = $('#save-state'); if (el) el.textContent = message;};
-  status(ctx.draft ? t('المسودة محفوظة','Draft saved') : activeId ? t('ترتيب محفوظ','Arrangement saved') : ctx.guest ? t('غرفة استكشاف','Demo room') : t('غرفة جديدة','New room'));
+  status(ctx.draft ? t('المسودة محفوظة','Draft saved') : activeId ? t('ترتيب محفوظ','Arrangement saved') : t('غرفة جديدة','New room'));
 
   function change(fn) {
     try {repo.change(fn); return true;}

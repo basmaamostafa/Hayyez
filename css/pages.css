@@ -194,6 +194,30 @@ html[lang=en] :is(.journey h1,.journey h2,.journey button,.journey-dialog h2){fo
 #profile-dialog{width:min(420px,90vw);padding:28px;color:var(--navy);border:1px solid var(--steel)}
 #profile-form label{display:grid;gap:4px;margin-block:14px}
 #profile-form input{font:inherit;padding:9px;border:1px solid var(--slate);width:100%}
+#profile-form input[dir=ltr]{text-align:right}
+html[dir=ltr] #profile-form input[dir=ltr]{text-align:left}
+#profile-form input[aria-invalid=true]{border-color:var(--warning,#c2410c)}
+#profile-form .pw-box{position:relative;display:block}
+#profile-form .pw-box input{padding-inline-end:9px;padding-left:46px}
+html[dir=ltr] #profile-form .pw-box input{padding-left:9px;padding-right:46px}
+.pw-eye{position:absolute;top:50%;translate:0 -50%;left:2px;width:40px;height:36px;display:grid;place-items:center;border:0;background:transparent;color:var(--slate);cursor:pointer}
+html[dir=ltr] .pw-eye{left:auto;right:2px}
+.pw-eye:hover,.pw-eye[aria-pressed=true]{color:var(--navy)}
+.pw-eye:focus-visible{outline:2px solid var(--navy);outline-offset:-3px}
+.pw-eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pw-eye .eye-off{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .25s}
+.pw-eye[aria-pressed=true] .eye-off{stroke-dashoffset:0}
+.pw-change{border-top:1px solid var(--ice,#d6e6f4);margin-top:18px;padding-top:12px}
+.pw-change summary{cursor:pointer;font-weight:700;color:var(--slate);list-style:none;display:flex;align-items:center;gap:8px}
+.pw-change summary::-webkit-details-marker{display:none}
+.pw-change summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;transition:rotate .2s;translate:0 -2px}
+.pw-change[open] summary::before{rotate:225deg;translate:0 2px}
+.pw-change summary:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.pw-note{font-size:13px;color:var(--slate);margin:4px 0 0}
+#profile-form [role=status]{min-height:1.4em;margin:12px 0 4px;font-size:14px}
+#profile-form [role=status][data-tone=error]{color:var(--warning,#c2410c)}
+#profile-form [role=status][data-tone=ok]{color:var(--success,#1f8a5b)}
+.pf-actions{display:flex;gap:10px;flex-wrap:wrap}
 #profile-dialog::backdrop{background:#0b1f3b80}
 
 .j-openings{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;border:1px solid var(--border);padding:10px}.j-openings legend{padding-inline:6px;font-weight:700}.j-openings input{width:auto}.j-openings label{display:inline-flex;align-items:center;gap:5px}

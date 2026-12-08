@@ -1,4 +1,5 @@
-﻿import { guestId, projectKey, projectStorage, phrase, profiles, profileKey, currentId } from '../nav.js';
+﻿import { projectKey, phrase, profiles, profileKey, currentId } from '../nav.js';
+import { hashPassword } from '../account.js';
 import { thumbnail as renderThumbnail } from '../editor/graphics.js';
 import { normalizeRoom, area } from '../editor/model.js';
 import { escapeHTML as esc, nameDialog, confirmDialog } from './dialog.js';
@@ -16,7 +17,7 @@ function thumbnail(room) {
   return renderThumbnail(room).replace(/aria-label="[^"]*"/, 'aria-label="' + phrase('مخطط الغرفة', 'Room plan') + '"');
 }
 const storeKey = projectKey(userId);
-const read = () => JSON.parse(projectStorage(userId).getItem(storeKey) || '[]');
+const read = () => JSON.parse(localStorage.getItem(storeKey) || '[]');
 const fmt = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-arab' : 'en', { maximumFractionDigits:2 });
 const num = n => fmt.format(n);
 const paths = {
@@ -35,7 +36,7 @@ function href(name, params={}) {
 function update(fn) {
   const all = read();
   fn(all);
-  projectStorage(userId).setItem(storeKey, JSON.stringify(all));
+  localStorage.setItem(storeKey, JSON.stringify(all));
 }
 const projectId = query.get('p');
 const getProject = all => all.find(p=>p.id === projectId);
@@ -76,25 +77,14 @@ function cards(project,all) {
   }).join('')}</section>`;
 }
 
-function signupLink(){
-  const link=document.createElement('a');
-  link.href='signin.html?mode=create';
-  link.textContent=phrase('أنشئ حسابًا للاحتفاظ بها','Create an account to keep them');
-  return link;
-}
 function dashboard() {
   const all=read(), isDetail=page==='project', project=isDetail?getProject(all):null;
   if (isDetail && !project) { unavailable(); return; }
   const items=project?project.rooms:all;
   const newAction=project? action(phrase('إضافة غرفة', 'Add room'),'',href('room-setup',{p:project.id})):action(phrase('إنشاء مشروع', 'Create project'),'new');
   const trail=project?[[phrase('مشاريعي', 'My projects'),href('projects')],[project.name]]:[[phrase('الرئيسية', 'Home'),'../index.html'],[phrase('مشاريعي', 'My projects')]];
-  app.innerHTML=(project?crumbs(trail):'')+`<header class="j-heading"><h1>${esc(project?project.name:phrase('مشاريعي', 'My projects'))}${items.length?`<span class="j-count" aria-label="${project?phrase('عدد الغرف', 'Room count'):phrase('عدد المشاريع', 'Project count')}">${num(items.length)}</span>`:''}</h1>${project||userId===guestId?'':'<a class="j-profile" href="#profile">'+phrase('تعديل الملف الشخصي','Edit profile')+'</a>'}${items.length?newAction:''}</header>
+  app.innerHTML=(project?crumbs(trail):'')+`<header class="j-heading"><h1>${esc(project?project.name:phrase('مشاريعي', 'My projects'))}${items.length?`<span class="j-count" aria-label="${project?phrase('عدد الغرف', 'Room count'):phrase('عدد المشاريع', 'Project count')}">${num(items.length)}</span>`:''}</h1>${items.length?newAction:''}</header>
     ${items.length?cards(project,items):emptyBoard(!project,newAction)}`;
-  if(userId===guestId && !project){
-    const note=document.createElement('p');
-    note.append(phrase('مشاريعك مؤقتة في هذه الجلسة. ','Your projects stay in this tab for this session. '),signupLink());
-    app.querySelector('.j-heading').after(note);
-  }
   app.onclick=e=>{
     const btn=e.target.closest('[data-action]');
     const details=btn?.closest('details');
@@ -309,7 +299,8 @@ function setup() {
 }
 document.addEventListener('click',e=>document.querySelectorAll('.j-menu[open]').forEach(menu=>{if(!menu.contains(e.target))menu.open=false;}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('.j-menu[open]');if(menu){menu.open=false;menu.querySelector('summary').focus();}}});
-if(userId!==guestId && !profiles()[userId]){
+const signedIn=!!(userId && profiles()[userId]);
+if(!signedIn){
   location.replace(href('signin',{...Object.fromEntries(query),next:page}));
 } else if(page==='room-setup')setup();
 else{
@@ -322,39 +313,63 @@ else{
 }
 
 
-if (page === 'projects' && (userId===guestId || profiles()[userId])) {
+if (page === 'projects' && signedIn) {
   const dialog=document.querySelector('#profile-dialog'), form=dialog.querySelector('form');
+  const status=form.querySelector('[role=status]'), pw=['current','next','confirm'].map(n=>form.elements[n]);
+  const say=(text,tone='')=>{status.textContent=text;status.dataset.tone=tone;};
+  form.querySelectorAll('.pw-eye').forEach(eye=>{
+    const input=eye.previousElementSibling;
+    eye.setAttribute('aria-label',phrase('إظهار كلمة المرور','Show password'));
+    eye.onclick=()=>{
+      const show=input.type==='password';
+      input.type=show?'text':'password';
+      eye.setAttribute('aria-pressed',String(show));
+      eye.setAttribute('aria-label',show?phrase('إخفاء كلمة المرور','Hide password'):phrase('إظهار كلمة المرور','Show password'));
+    };
+  });
   function openProfile(){
     if(location.hash!=='#profile'||dialog.open)return;
-    if(userId===guestId){
-      form.querySelectorAll('label,button:not([type=button])').forEach(el=>el.hidden=true);
-      form.querySelector('h2').textContent=phrase('ملف الضيف','Guest profile');
-      form.querySelector('[role=status]').textContent=phrase('مشاريعك محفوظة في علامة التبويب هذه فقط.','Your projects stay in this tab for this session.');
-      if(!form.querySelector('a'))form.querySelector('[role=status]').after(signupLink());
-      dialog.showModal();return;
-    }
     const user=profiles()[userId];
     form.elements.name.value=user.name;
     form.elements.email.value=user.email;
-    form.querySelector('[role=status]').textContent='';
+    pw.forEach(input=>{input.value='';input.type='password';input.removeAttribute('aria-invalid');});
+    form.querySelectorAll('.pw-eye').forEach(eye=>eye.setAttribute('aria-pressed','false'));
+    form.querySelector('.pw-change').open=false;
+    say('');
     dialog.showModal();
   }
   dialog.onclose=()=>{
     history.replaceState(null,'',location.pathname+location.search);
-    document.querySelector('.j-profile')?.focus();
+    document.querySelector('.hz-account button')?.focus();
   };
   form.querySelector('[data-dismiss]').onclick=()=>dialog.close();
-  form.onsubmit=event=>{
+  form.oninput=e=>{e.target.removeAttribute?.('aria-invalid');if(status.dataset.tone==='error')say('');};
+  form.onsubmit=async event=>{
     event.preventDefault();
-    const all=profiles(), name=form.elements.name.value.trim(), email=form.elements.email.value.trim().toLowerCase();
-    if(!name||Object.entries(all).some(([id,user])=>id!==userId&&user.email===email)){
-      form.querySelector('[role=status]').textContent=name?phrase('البريد مستخدم بالفعل.','Email already in use.'):phrase('أدخل الاسم.','Enter a name.');
-      return;
+    const all=profiles(), user=all[userId], name=form.elements.name.value.trim(), email=form.elements.email.value.trim().toLowerCase();
+    const fail=(text,input)=>{say(text,'error');if(input){input.setAttribute('aria-invalid','true');input.focus();}};
+    if(!name)return fail(phrase('أدخل الاسم.','Enter a name.'),form.elements.name);
+    if(!form.elements.email.validity.valid||!email)return fail(phrase('أدخل بريدًا إلكترونيًا صحيحًا.','Enter a valid email address.'),form.elements.email);
+    if(Object.entries(all).some(([id,other])=>id!==userId&&other.email===email))return fail(phrase('البريد مستخدم بالفعل.','Email already in use.'),form.elements.email);
+    const [current,next,confirm]=pw, changing=pw.some(input=>input.value);
+    let passwordChanged=false;
+    if(changing){
+      if(!current.value)return fail(phrase('أدخل كلمة المرور الحالية.','Enter your current password.'),current);
+      if(await hashPassword(current.value,user.salt||'')!==user.hash)return fail(phrase('كلمة المرور الحالية غير صحيحة.','Your current password is incorrect.'),current);
+      if(next.value.length<6)return fail(phrase('اختر كلمة مرور جديدة من ستة أحرف على الأقل.','Choose a new password of at least six characters.'),next);
+      if(next.value===current.value)return fail(phrase('اختر كلمة مرور تختلف عن الحالية.','Choose a password different from the current one.'),next);
+      if(next.value!==confirm.value)return fail(phrase('كلمتا المرور غير متطابقتين.','The new passwords do not match.'),confirm);
+      const salt=crypto.randomUUID();
+      Object.assign(user,{salt,hash:await hashPassword(next.value,salt)});
+      passwordChanged=true;
     }
-    Object.assign(all[userId],{name,email});
-    localStorage.setItem(profileKey,JSON.stringify(all));
-    dialog.close();
-    location.reload();
+    Object.assign(user,{name,email});
+    try{localStorage.setItem(profileKey,JSON.stringify(all));}
+    catch{return fail(phrase('تعذّر حفظ التغييرات على هذا الجهاز.','Could not save the changes on this device.'));}
+    pw.forEach(input=>input.value='');
+    say(passwordChanged?phrase('حُدّثت بياناتك وكلمة المرور.','Your details and password were updated.'):phrase('حُفظت التغييرات.','Changes saved.'),'ok');
+    document.querySelectorAll('[data-account-name]').forEach(el=>el.textContent=name);
+    setTimeout(()=>{if(dialog.open)dialog.close();location.reload();},passwordChanged?1400:700);
   };
   addEventListener('hashchange',openProfile);
   openProfile();
