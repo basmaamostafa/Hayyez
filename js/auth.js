@@ -23,6 +23,8 @@ function setMode(create) {
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='create')===create)));
   fields.name.disabled=!create; fields.name.required=create;fields.name.closest('label').hidden=!create;
   document.querySelector('#forgot').hidden=create;
+  /* Remember me belongs to sign-in only */
+  document.querySelector('.entry-options').hidden=create; if(create)fields.remember.checked=false;
   fields.password.autocomplete=create?'new-password':'current-password';
   document.querySelector('#auth-title').textContent=create?phrase('إنشاء حساب','Create an account'):phrase('تسجيل الدخول','Sign in');
   submit.textContent=create?phrase('إنشاء حساب','Create account'):phrase('دخول','Sign in');
@@ -63,7 +65,7 @@ form.onsubmit=async e=>{
     const id=creating?crypto.randomUUID():existing[0];
     if(creating){all[id]={name,email,hash,salt,unit:'cm',lang:'ar'};localStorage.setItem(profileKey,JSON.stringify(all))}
     sessionStorage.setItem(sessionKey,id);
-    if(fields.remember.checked)localStorage.setItem(rememberKey,id);else localStorage.removeItem(rememberKey);
+    if(!creating&&fields.remember.checked)localStorage.setItem(rememberKey,id);else localStorage.removeItem(rememberKey);
     location.assign(destination());
   } catch {document.querySelector('#entry-status').textContent=phrase('تعذّر فتح الحساب. حاول مجددًا.','Unable to open the account. Try again.')}
   finally {submit.disabled=false}

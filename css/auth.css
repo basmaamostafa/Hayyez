@@ -49,17 +49,28 @@ html[dir=ltr] .mode-switch:has([data-mode=create][aria-pressed=true])::before{tr
 .entry-field input{font-size:16px}
 .auth-local{font-size:14px;line-height:1.55;color:var(--slate);margin-block:10px}
 
-/* ——— full-viewport sign-in: one self-contained screen on desktop, natural scrolling on small screens ——— */
+/* ——— full-viewport sign-in / sign-up: one screen on desktop (down to ~540px tall), natural scrolling below that ——— */
+.entry-options[hidden]{display:none}
 [data-page=auth] .auth-layout{max-width:1180px;padding-block:clamp(16px,3vh,40px)}
-@media(min-width:761px) and (min-height:620px){
+@media(min-width:761px) and (min-height:540px){
   [data-page=auth]{height:100svh;overflow:hidden}
-  [data-page=auth] .auth-layout{height:calc(100svh - 68px);min-height:0;align-items:stretch}
-  [data-page=auth] .entry-card{overflow:auto;max-height:100%;padding-block:4px}
-  [data-page=auth] .threshold{min-height:0;height:100%}
+  [data-page=auth] .auth-layout{height:calc(100svh - 68px);min-height:0;align-items:stretch;padding-block:clamp(10px,3vh,40px)}
+  [data-page=auth] .entry-card{align-self:center;padding-block:0}
+  [data-page=auth] .threshold{min-height:0;height:100%;padding:clamp(16px,4vh,56px) clamp(22px,4vw,66px)}
   [data-page=auth] .threshold svg{width:auto;height:min(100%,62vh);max-width:100%}
+  [data-page=auth] .threshold figcaption{font-size:clamp(18px,3vh,25px);padding-top:clamp(8px,1.6vh,14px)}
   .threshold{grid-template-rows:minmax(0,1fr) auto}
+  /* vertical rhythm follows the viewport height so the whole form always fits */
+  [data-page=auth] .mode-switch button{min-height:clamp(36px,5vh,42px)}
+  [data-page=auth] .entry-card h1{font-size:clamp(26px,4.4vh,40px);margin:clamp(8px,2.4vh,22px) 0 clamp(4px,1.2vh,14px)}
+  [data-page=auth] .entry-field{margin-block:clamp(4px,1.1vh,10px);gap:clamp(2px,.5vh,4px)}
+  [data-page=auth] .entry-field input{min-height:clamp(38px,5.6vh,46px);padding-block:clamp(4px,.9vh,8px)}
+  [data-page=auth] .auth-local{margin-block:clamp(4px,1vh,8px) 0}
+  [data-page=auth] .entry-options{margin-block:clamp(4px,1vh,8px) 0}
+  [data-page=auth] #submit-entry{min-height:clamp(40px,5.8vh,46px);margin-top:clamp(8px,1.8vh,14px)}
+  [data-page=auth] .providers{margin-top:clamp(10px,2.2vh,22px);padding-top:clamp(10px,2.2vh,22px)}
+  [data-page=auth] .providers button{width:clamp(42px,6.4vh,52px);height:clamp(42px,6.4vh,52px)}
 }
-@media(min-width:761px) and (max-height:760px){.entry-card h1{margin:14px 0 6px}.entry-field{margin-block:6px}.providers{margin-top:14px;padding-top:14px}}
 /* fields: Latin input stays left-to-right but sits under its Arabic label */
 html[dir=rtl] .entry-field input[dir=ltr]{text-align:right}
 html[dir=rtl] .entry-field input[dir=ltr]::placeholder{text-align:right}

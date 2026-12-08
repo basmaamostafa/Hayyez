@@ -93,7 +93,7 @@ document.addEventListener('click', e => {
 
 /* keyboard: arrows follow the reading direction (RTL) */
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input,textarea,[contenteditable=true],[role=tablist],[role=radiogroup],.ui-plan')) return;
+  if (e.target.closest('input,textarea,[contenteditable=true],[role=tablist],[role=radiogroup],.lp-frame,.posts')) return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const map = { ArrowLeft: 1, ArrowRight: -1, PageDown: 1, PageUp: -1 };
   if (e.key === 'Home') { e.preventDefault(); go(0); }
@@ -121,7 +121,7 @@ let tx = 0, ty = 0;
 addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !e.target.closest('.car-track,.tabs,input')) step(dx > 0 ? 1 : -1);
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !e.target.closest('.posts,.lp-frame,.tabs,input')) step(dx > 0 ? 1 : -1);
 }, { passive: true });
 
 /* mobile chapter menu */
@@ -199,26 +199,7 @@ $('[data-replay]').addEventListener('click', () => {
   const ch = $('#logo'); ch.classList.remove('is-in'); void ch.offsetWidth; ch.classList.add('is-in');
 });
 
-/* UI fragment */
-const toast = $('.ui-toast');
-let toastTimer;
-$$('[data-ui-toast]').forEach(b => b.addEventListener('click', () => {
-  toast.textContent = b.dataset.uiToast; toast.classList.add('on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 2000);
-}));
-$$('.ui-tools button').forEach(b => b.addEventListener('click', () => $$('.ui-tools button').forEach(x => x.setAttribute('aria-pressed', String(x === b)))));
-const warn = $('.ui-warn');
-$$('[data-piece]').forEach(p => {
-  const pick = () => {
-    $$('[data-piece]').forEach(x => x.classList.toggle('sel', x === p));
-    warn.hidden = p !== $$('[data-piece]')[0];
-    $('.ui-inspect h3').textContent = p.getAttribute('aria-label').split('،')[0];
-  };
-  p.addEventListener('click', pick);
-  p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-});
-
-/* tabs (social + applications) */
+/* tabs (site sections, social, print) */
 $$('[role=tablist]').forEach(list => {
   const tabs = $$('[role=tab]', list);
   const select = t => tabs.forEach(x => {
@@ -236,15 +217,6 @@ $$('[role=tablist]').forEach(list => {
     const next = tabs[(i + d + tabs.length) % tabs.length]; select(next); next.focus();
   });
 });
-
-/* carousel */
-const track = $('.car-track'), dots = $$('.car-dots i');
-let slide = 0;
-$$('[data-car]').forEach(b => b.addEventListener('click', () => {
-  slide = (slide + +b.dataset.car + dots.length) % dots.length;
-  [...track.children].forEach(s => s.style.transform = `translateX(${slide * 100}%)`);
-  dots.forEach((d, i) => d.classList.toggle('on', i === slide));
-}));
 
 /* start */
 const start = chapters.findIndex(c => '#' + c.id === location.hash);
