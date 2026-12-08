@@ -1,5 +1,5 @@
 import {phrase as t,localize,profiles,currentId,profileKey} from "../nav.js";
-import {formatNumber as num,catalog,makePiece,findSpot,rotatePiece,clearances,issues,area} from './model.js';
+import {formatNumber as num,catalog,makePiece,findSpot,rotatePiece,clearances,assess,alternatives,area} from './model.js';
 import {planSvg,isoSvg,iconSvg,thumbnail} from './graphics.js';
 import {loadContext,mountContext,editorDialog as openDialog} from './context.js';
 import {attachCamera} from './camera.js';
@@ -15,6 +15,7 @@ if(document.documentElement.lang==='en'){
   }
 }
 const ctx=loadContext();
+if(!ctx)await new Promise(()=>{}); // redirecting: stop here without errors
 let room=ctx.model, unit=ctx.unit==='m'?'m':'cm', selected=room.pieces.find(p=>!catalog.find(c=>c.type===p.type)?.fixed)?.id;
 let scope=selected?'piece':'room', view='plan', filter='furniture', dragStart, context, camera;
 const undo=[],redo=[];
@@ -46,10 +47,23 @@ function library(){
   $('#items').innerHTML=`<div class="ed-items">${items.map(c=>`<button class="ed-item" data-add="${c.type}" title="${t('إضافة','Add')} ${c.name}"><span class="ed-icon-well">${iconSvg(c.type)}</span><strong>${c.name}</strong><small dir="ltr">${num(val(c.w))} × ${num(val(c.d))} <bdi>${suffix()}</bdi></small></button>`).join('')}</div>`;
   document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
 }
+let validation, options=null, choice=0;
+function suggestions(){
+  const restore=room.original?'<button data-act="original">'+t('استعادة ترتيبي الأصلي','Restore original layout')+'</button>':'';
+  if(!options)return '<button data-act="suggest">'+t('استكشف توزيعات','Explore layouts')+'</button>'+restore;
+  const picked=options[choice-1];
+  const names=[t('ترتيبي','Mine'),...options.map((_,i)=>num(i+1))];
+  return '<div class="ed-preview"><p class="ed-preview-label">'+t('قارن التوزيعات على المخطط','Compare layouts on the plan')+'</p><div class="ed-switch" role="group" aria-label="'+t('التوزيعات','Layouts')+'">'+names.map((name,i)=>'<button data-act="compareOption" data-choice="'+i+'" aria-pressed="'+(choice===i)+'"'+(i?' aria-label="'+t('اقتراح ','Option ')+num(i)+'"':'')+'>'+name+'</button>').join('')+'</div>'+
+    '<p>'+(picked?t('معاينة فقط — الخط المتقطع يوضح ترتيبك الحالي ولن يتغير شيء حتى تطبّق.','Preview only — dashed outlines show your layout. Nothing changes until you apply.'):t('هذا ترتيبك الحالي. اختر رقمًا لمعاينة اقتراح.','This is your layout. Pick a number to preview an option.'))+'</p>'+
+    '<div class="ed-preview-actions">'+(picked?'<button data-act="apply" class="is-primary">'+t('تطبيق هذا التوزيع','Apply this layout')+'</button>':'')+'<button data-act="closeCompare">'+t('إنهاء المقارنة','Done comparing')+'</button></div>'+restore+'</div>';
+}
 function draw(){
-  $('#sheet').innerHTML=view==='plan'?planSvg(room,{selected,interactive:true,dimensions:true,unit}):isoSvg(room);
+  validation=assess(room);
+  const picked=options&&choice?options[choice-1]:null, shown=picked?{...room,pieces:picked}:room;
+  $('#viewport').classList.toggle('is-preview',!!picked);
+  $('#sheet').innerHTML=view==='plan'?(picked?planSvg(shown,{dimensions:true,unit,validation:assess(shown),original:room.pieces}):planSvg(room,{selected,interactive:true,dimensions:true,unit,validation})):isoSvg(shown);
   $('#mini-art').innerHTML=view==='plan'?isoSvg(room):planSvg(room,{dimensions:false});
-  $('#view-title').textContent=view==='plan'?t('المخطط الأفقي','Floor plan'):t('المنظور الثلاثي','3D view');
+  $('#view-title').textContent=(view==='plan'?t('المخطط الأفقي','Floor plan'):t('المنظور الثلاثي','3D view'))+(picked?t(' — معاينة الاقتراح ',' — previewing option ')+num(choice):'');
   $('#mini-caption').innerHTML=icon('swap')+(view==='plan'?t('المنظور الثلاثي','3D view'):t('المخطط الأفقي','Floor plan'));
   $('#room-area').textContent=num(area(room))+t(' م²',' m²');
 }
@@ -66,16 +80,18 @@ function inspector(){
     ${item?`<h4>${t('الموضع','Position')}</h4><div class="ed-fields">${field('x',t('أفقي','Horizontal'),p.x,0)}${field('y',t('رأسي','Vertical'),p.y,0)}</div>
       <h4>${t('الاتجاه','Orientation')}</h4><div class="ed-orientation"><button data-angle="0" aria-pressed="${p.angle%180===0}">${t('أفقي','Horizontal')}</button><button data-angle="90" aria-pressed="${p.angle%180!==0}">${t('رأسي','Vertical')}</button><button data-act="rotate" title="${t('تدوير ٩٠°','Rotate 90°')}" aria-label="${t('تدوير ٩٠°','Rotate 90°')}">${icon('rotate')} ${num(90)}°</button></div>
       <div class="ed-edit-actions"><button data-act="duplicate">${icon('duplicate')}${t('تكرار','Duplicate')}</button><button data-act="remove">${icon('remove')}${t('حذف','Delete')}</button></div>
+      ${p.type==='door'?'<button data-act="hinge">'+t('عكس جهة المفصلة','Reverse door hinge')+'</button>':''}
       ${p.reference?`<p>${esc(p.reference)}</p>`:''}`:
       `<h4>${t('شكل الغرفة','Room shape')}</h4><div class="ed-shapes">${Object.entries(shapes).map(([key,name])=>`<button data-shape="${key}" aria-pressed="${key===room.shape}">${name}</button>`).join('')}</div>`}
     ${room.references?.length?`<button data-act="references">${t('صور الغرفة','Room photos')}</button>`:''}`;
 }
 function feedback(){
-  const findings=room.pieces.flatMap(p=>issues(room,p).map(message=>({p,message})));
-  const p=current(),problem=findings.find(f=>f.p===p)||findings[0];
+  const findings=validation.findings;
+  const p=current(),problem=findings.find(f=>f.other===p)||findings.find(f=>f.p===p)||findings[0];
   const clear=p?clearances(room,p):null;
   $('#feedback').innerHTML=`<p class="ed-result ${problem?'problem':''}">${icon(problem?'warning':'check')}${problem?esc(problem.message):t('لا توجد تعارضات في المخطط.','No conflicts in this plan.')}</p>
-    ${problem?`<button data-act="suggest" data-id="${esc(problem.p.id)}">${t('اقتراح موضع متاح','Suggest a position')}</button>`:''}
+    ${findings.length>1?'<details><summary>'+t('جميع التنبيهات','All issues')+' ('+num(findings.length)+')</summary><ul>'+findings.map(f=>'<li>'+esc(f.message)+'</li>').join('')+'</ul></details>':''}
+    ${suggestions()}
     ${p?`<h4>${t('المسافات حول العنصر','Clearances')} <small>${t('(سم)','(cm)')}</small></h4><dl class="ed-gaps">${Object.entries({right:t('يمين','Right'),left:t('يسار','Left'),top:t('أعلى','Top'),bottom:t('أسفل','Bottom')}).map(([k,l])=>`<div><dt>${l}</dt><dd>${num(clear[k])}</dd></div>`).join('')}</dl>`:''}`;
 }
 function render(){
@@ -84,13 +100,13 @@ function render(){
   for(const n of ['plan','iso'])$('[data-act="'+n+'"]').setAttribute('aria-pressed',n===view);
   $('[data-act="undo"]').disabled=!undo.length;$('[data-act="redo"]').disabled=!redo.length;
 }
-function remember(before){undo.push(before);if(undo.length>60)undo.shift();redo.length=0;context.changed()}
+function remember(before){options=null;undo.push(before);if(undo.length>60)undo.shift();redo.length=0;context.changed()}
 function edit(fn){const before=snapshot();fn();remember(before);render()}
 function restore(from,to){
-  if(!from.length)return;to.push(snapshot());room=from.pop();if(!current()){selected=room.pieces[0]?.id;scope=selected?'piece':'room'}context.changed();render();
+  if(!from.length)return;options=null;to.push(snapshot());room=from.pop();if(!current()){selected=room.pieces[0]?.id;scope=selected?'piece':'room'}context.changed();render();
 }
 function add(p){
-  const spot=findSpot(room,p);if(!spot){toast(t('لا توجد مساحة متاحة لهذه القطعة. عدّل الأبعاد أو حرّر موضعًا.','This piece does not fit. Adjust its dimensions or make room.'));return}
+  const spot=findSpot(room,p) || {x:0,y:0};
   edit(()=>{Object.assign(p,spot);room.pieces.push(p);selected=p.id;scope='piece'});
 }
 function rotate(){if(current())edit(()=>rotatePiece(current()))}
@@ -113,6 +129,7 @@ function addReference(){
 }
 const actions={
   undo:()=>restore(undo,redo),redo:()=>restore(redo,undo),rotate,
+  hinge(){if(current()?.type==='door')edit(()=>{current().mirror=!current().mirror})},
   remove(){if(current())edit(()=>{room.pieces=room.pieces.filter(p=>p.id!==selected);selected=null;scope='room'})},
   duplicate(){if(current())add({...current(),id:crypto.randomUUID()})},
   language(){
@@ -127,11 +144,20 @@ const actions={
   save:()=>context.save(),arrangements:()=>context.arrangements(),help:()=>context.help(),
   fit:()=>camera.fit(),'zoom-in':()=>camera.zoom(1.2),'zoom-out':()=>camera.zoom(1/1.2),
   pan:b=>b.setAttribute('aria-pressed',camera.hand()),
-  suggest(b){
-    const p=room.pieces.find(p=>p.id===b.dataset.id),spot=findSpot(room,p);
-    if(!spot){toast(t('يتعذّر إيجاد موضع متاح ضمن أبعاد الغرفة.','No space is available within the room.'));return}
-    openDialog({title:t('اقتراح موضع متاح','Suggest a position'),html:`<p>${t(`انقل ${esc(entry(p).name)} إلى الموضع الأفقي ${num(spot.x)} سم والرأسي ${num(spot.y)} سم لتفادي التعارض.`,`Move ${esc(entry(p).name)} to ${num(spot.x)} cm horizontally and ${num(spot.y)} cm vertically to avoid the conflict.`)}</p>`,submitLabel:t('تطبيق الاقتراح','Apply suggestion'),onSubmit:()=>edit(()=>{Object.assign(p,spot);selected=p.id;scope='piece'})});
-  },references:refs,'add-reference':addReference
+  suggest(){
+    options=alternatives(room);
+    if(!options.length){options=null;toast(t('لم نجد توزيعًا آخر يحقق مسافات الحركة لهذه القطع.','No other layout found with clear access for these pieces.'));return}
+    choice=1;render();document.querySelector('[data-choice="1"]').focus();
+  },
+  compareOption(b){choice=Number(b.dataset.choice);render();document.querySelector('[data-choice="'+choice+'"]').focus()},
+  closeCompare(){options=null;choice=0;render();document.querySelector('[data-act="suggest"]')?.focus()},
+  apply(){
+    const pieces=options?.[choice-1];if(!pieces)return;
+    edit(()=>{room.original ||= structuredClone({w:room.w,d:room.d,shape:room.shape,pieces:room.pieces});room.pieces=structuredClone(pieces)});
+    $('[data-act="undo"]').focus();
+  },
+  original(){if(room.original)edit(()=>{Object.assign(room,structuredClone(room.original));room.original=null;selected=null;scope='room'})},
+  references:refs,'add-reference':addReference
 };
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('dialog'))return;
@@ -147,7 +173,7 @@ document.addEventListener('click',e=>{
 $('#properties').addEventListener('change',e=>{
   const f=e.target,k=f.dataset.field;if(!k)return;
   if(!f.value||!f.checkValidity()){toast(t('أدخل قياسًا ضمن النطاق المحدد.','Enter a measurement within the allowed range.'));inspector();return}
-  edit(()=>{(scope==='piece'?current():room)[k]=Math.round(Number(f.value)*(unit==='m'?100:1))});
+  edit(()=>{const target=scope==='piece'?current():room;target[k]=Math.round(Number(f.value)*(unit==='m'?100:1));if(target.type==='door'&&['d','w'].includes(k))target.w=target.d=target[k]});
   $('[data-field="'+k+'"]')?.focus({preventScroll:true});
 });
 document.addEventListener('keydown',e=>{
@@ -164,4 +190,4 @@ document.addEventListener('keydown',e=>{
   else if(k==='delete'){e.preventDefault();actions.remove()}
 });
 library();render();
-context=mountContext(ctx,{getModel:()=>room,replaceModel(model){room=structuredClone(model);selected=room.pieces[0]?.id;scope=selected?'piece':'room';undo.length=redo.length=0;camera.fit();render()},preview:thumbnail,toast});
+context=mountContext(ctx,{getModel:()=>room,replaceModel(model){options=null;room=structuredClone(model);selected=room.pieces[0]?.id;scope=selected?'piece':'room';undo.length=redo.length=0;camera.fit();render()},preview:thumbnail,toast});

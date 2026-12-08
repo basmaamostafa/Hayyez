@@ -205,9 +205,9 @@ if(page==='projects' && user && query.get('intent')==='create'){
   queueMicrotask(()=>$('[data-act=new]')?.click());
 }
 function projectPage(){
-  if(!project){app.innerHTML=empty('اختر مشروعًا',link('مشروعاتي',href('projects'),true));return}
+  if(!project){app.innerHTML=empty('اختر مشروعًا',link('مشاريعي',href('projects'),true));return}
   document.querySelector('h1').textContent=project.name;
-  app.innerHTML='<div class="row"><a class="link" href="'+href('projects')+'">العودة إلى مشروعاتي</a>'+link('إضافة غرفة',href('room-setup',{p:project.id}),true)+'</div>'+
+  app.innerHTML='<div class="row"><a class="link" href="'+href('projects')+'">العودة إلى مشاريعي</a>'+link('إضافة غرفة',href('room-setup',{p:project.id}),true)+'</div>'+
     (project.rooms.length?'<div class="cards">'+project.rooms.map(r=>'<article class="card">'+drawing(r,r.layouts[0]?.pieces,null,false,'مخطط الغرفة')+'<h2>'+esc(r.name)+'</h2><p>التوزيعات المحفوظة · '+r.layouts.length+'</p><div class="tools">'+link('فتح التوزيعات',href('layouts',{p:project.id,r:r.id}),true)+link('فتح المحرر',href('editor',{p:project.id,r:r.id}))+link('تعديل الغرفة',href('room-setup',{p:project.id,r:r.id}))+'<button class="btn" data-act="rename" data-id="'+r.id+'">تسمية الغرفة</button></div></article>').join('')+'</div>':empty('أضف الغرفة الأولى',link('بدء إعداد غرفة',href('room-setup',{p:project.id}),true)));
   actions({rename(el){if(!requireAccount())return;const r=project.rooms.find(x=>x.id===el.dataset.id);nameModal('تسمية الغرفة',r.name,name=>{r.name=name;persist();projectPage()})}});
 }
@@ -221,7 +221,7 @@ function fixtures(r){
       (r.column?'<div class="fields">'+['x','y','w','d'].map((k,i)=>number(['الموضع الأفقي','الموضع الرأسي','عرض العمود','عمق العمود'][i],'col-'+k,r.column[k],i<2?0:1,i%2?r.d:r.w)).join('')+'</div>':'');
 }
 function setup(){
-  if(user&&!project){app.innerHTML=empty('أنشئ مشروعًا لإضافة الغرفة',link('مشروعاتي',href('projects'),true));return}
+  if(user&&!project){app.innerHTML=empty('أنشئ مشروعًا لإضافة الغرفة',link('مشاريعي',href('projects'),true));return}
   const existing=query.has('r')?room:null;
   const r=existing?copy(existing):{id:id(),name:'غرفة جديدة',w:480,d:330,door:true,window:true,shape:'rectangle',layouts:[]};
   let method='template',review=!!existing,files=[];
@@ -277,7 +277,7 @@ function setup(){
   render();
 }
 function layouts(){
-  if(!room){app.innerHTML=empty('اختر غرفة لعرض توزيعاتها',link('مشروعاتي',href('projects'),true));return}
+  if(!room){app.innerHTML=empty('اختر غرفة لعرض توزيعاتها',link('مشاريعي',href('projects'),true));return}
   const options=room.layouts;
   const open=l=>href('editor',{...context,l:l.id});
   function render(){
@@ -489,7 +489,7 @@ function enableEnglish(){
 إعداد الغرفة|Room setup
 محرر الغرفة|Room editor
 التوزيعات المحفوظة|Saved layouts
-مشروعاتي|My projects
+مشاريعي|My projects
 الصفحة الرئيسية|Home page
 الرئيسية|Home
 حيز، الرئيسية|Hayyez home
@@ -592,7 +592,7 @@ function enableEnglish(){
 مع غرفه وتوزيعاته من هذا الجهاز.|and its rooms and layouts from this device.
 تأكيد الحذف|Confirm deletion
 اختر مشروعًا|Select a project
-العودة إلى مشروعاتي|Back to my projects
+العودة إلى مشاريعي|Back to my projects
 إضافة غرفة|Add room
 مخطط الغرفة|Room plan
 فتح التوزيعات|Open layouts
@@ -695,4 +695,4 @@ function enableEnglish(){
   new MutationObserver(changes=>{for(const change of changes){if(change.type==='characterData')visit(change.target);else change.addedNodes.forEach(visit)}})
     .observe(document.body,{childList:true,subtree:true,characterData:true});
 }
-if(user?.lang==='en')enableEnglish();
+if(user?.lang==='en' && !document.documentElement.dataset.arabicOnly)enableEnglish();

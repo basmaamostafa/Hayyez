@@ -14,13 +14,20 @@ function element(tag, id) {
 }
 
 let timer;
-export function toast(message) {
+export function toast(message, {tone='info', duration=4200}={}) {
   const notice = element('div', 'toast');
   notice.setAttribute('role', 'status');
+  notice.setAttribute('aria-live', 'polite');
+  notice.dataset.tone = tone;
+  notice.classList.remove('is-shown');
   notice.textContent = message;
+  void notice.offsetWidth;
+  notice.classList.add('is-shown');
   clearTimeout(timer);
-  timer = setTimeout(() => { notice.textContent = ''; }, 4200);
+  timer = setTimeout(() => { notice.classList.remove('is-shown'); setTimeout(() => { if (!notice.classList.contains('is-shown')) notice.textContent = ''; }, 300); }, duration);
 }
+/* features that are not part of this MVP yet: one calm, consistent message instead of a dialog */
+export const soon = what => toast(what ? what + ' — نعمل على إتاحتها قريبًا.' : 'نعمل على إتاحة هذه الميزة قريبًا.', {tone:'soon'});
 
 export function closeDialog() {
   document.getElementById('action-dialog')?.close();

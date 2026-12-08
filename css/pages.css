@@ -38,7 +38,6 @@
 .product .steps [aria-current]{border-color:var(--slate);font-weight:700;color:var(--navy)}
 .product dialog:not(#plan-menu){width:min(420px,92vw);max-height:85dvh;overflow:auto;border:1px solid var(--steel);color:var(--navy);padding:24px}
 .product dialog::backdrop{background:color-mix(in srgb,var(--navy) 65%,transparent)}
-.product #toast:not(:empty){position:fixed;bottom:18px;inset-inline-start:20px;z-index:40;background:var(--navy);color:var(--white);padding:12px 20px}
 .product .editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,29%);gap:20px;align-items:start}
 .product .editor-grid .drawing svg{height:clamp(300px,32vw,520px)}.product .editor-grid .panel{padding:19px}
 .product .mobile-tools{display:none}.product .library{display:flex;flex-wrap:wrap;gap:6px}.product .library button{min-height:38px}
@@ -190,15 +189,11 @@ html[lang=en] :is(.journey h1,.journey h2,.journey button,.journey-dialog h2){fo
   .j-record:only-child .j-cover{height:100%;border-block-end:0;border-inline-end:1px solid var(--border)}
 }
 @media(max-width:420px){.j-shapes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){
-  :is(.journey,[data-page=auth],[data-page=contact],[data-page=about]) .hz-bar{gap:3px;padding-inline:6px}
-  :is(.journey,[data-page=auth],[data-page=contact],[data-page=about]) .hz-tail{margin-inline-start:auto;gap:2px}
-  :is(.journey,[data-page=auth],[data-page=contact],[data-page=about]) .hz-primary{white-space:nowrap;font-size:14px}
-  :is(.journey,[data-page=auth],[data-page=contact],[data-page=about]) .hz-bar :is(.hz-who,.hz-primary){padding-inline:6px}
-}
 
 .j-profile{font-size:15px;color:var(--slate);margin-inline-start:auto}
 #profile-dialog{width:min(420px,90vw);padding:28px;color:var(--navy);border:1px solid var(--steel)}
 #profile-form label{display:grid;gap:4px;margin-block:14px}
 #profile-form input{font:inherit;padding:9px;border:1px solid var(--slate);width:100%}
 #profile-dialog::backdrop{background:#0b1f3b80}
+
+.j-openings{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;border:1px solid var(--border);padding:10px}.j-openings legend{padding-inline:6px;font-weight:700}.j-openings input{width:auto}.j-openings label{display:inline-flex;align-items:center;gap:5px}

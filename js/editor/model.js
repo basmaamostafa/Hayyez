@@ -41,7 +41,7 @@ export function normalizeRoom(raw={},layout) {
   });
   if (raw.door && !room.pieces.some(p=>p.type==='door')) {
     const span=Math.min(raw.doorWidth || 82,room.w,room.d);
-    room.pieces.push({...makePiece('door'),id:'room-door',angle:raw.hinge==='left'?180:180,mirror:raw.hinge==='left',
+    room.pieces.push({...makePiece('door'),id:'room-door',angle:180,mirror:raw.hinge==='left',
       x:raw.hinge==='left'?0:room.w-span,y:room.d-span,w:span,d:span});
   }
   if (raw.window && !room.pieces.some(p=>p.type==='window')) room.pieces.push({...makePiece('window'),id:'room-window',x:room.w*.16,w:room.w*.26});
@@ -75,13 +75,13 @@ export function area(room) {
     const [u,v]=poly[(i+1)%poly.length];return sum+x*v-u*y;
   },0))/20000;
 }
-function inside(room,p) {
+export function inside(room,p) {
   if(p.x<-.001 || p.y<-.001 || p.x+p.w>room.w+.001 || p.y+p.d>room.d+.001)return false;
   if(room.shape==='L')return p.x+p.w<=room.w*.6+.001 || p.y>=room.d*.4-.001;
   if(room.shape==='cut')return p.x+p.w<=room.w*.72+p.y*room.w/room.d+.001;
   return true;
 }
-const overlaps = (a,b)=>a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.d && a.y+a.d>b.y;
+export const overlaps = (a,b)=>a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.d && a.y+a.d>b.y;
 function inSwing(door,p) {
   if(!overlaps(door,p))return false;
   let right=door.angle===90||door.angle===180,bottom=door.angle===180||door.angle===270;
@@ -90,7 +90,7 @@ function inSwing(door,p) {
   const dy=Math.max(0,bottom?door.y+door.d-p.y-p.d:p.y-door.y);
   return (dx/door.w)**2+(dy/door.d)**2<1;
 }
-function contact(a,b) {
+export function contact(a,b) {
   if(a.type==='door')return inSwing(a,b);
   if(b.type==='door')return inSwing(b,a);
   return overlaps(a,b);
@@ -108,7 +108,7 @@ const wallFeature=p=>p.type==='door'||p.type==='window';
 function valid(room,p,others) {
   return inside(room,p) && (!wallFeature(p)||onWall(room,p)) && !others.some(q=>contact(p,q));
 }
-export function issues(room,p) {
+export function physicalIssues(room,p) {
   const messages=[];
   if(!inside(room,p))messages.push(phrase('تتجاوز القطعة حدود الغرفة.','This piece extends beyond the room.'));
   if(wallFeature(p)&&!onWall(room,p))messages.push(phrase('ضع الفتحة بمحاذاة أحد الجدران.','Place this opening against a wall.'));
@@ -148,17 +148,122 @@ export function findSpot(room,piece) {
 export function clearances(room,p) {
   const others=room.pieces.filter(q=>q.id!==p.id);
   const result={};
-  // Sweeping an edge measures the nearest solid, oblique cut or door arc.
-  for(const [side,axis,span,negative] of [['left','x','w',true],['right','x','w',false],['top','y','d',true],['bottom','y','d',false]]) {
+  // Each side is measured with a thin strip swept outward from that edge, so the reading stays true
+  // even when the piece itself already overlaps something (a door arc, another piece).
+  const strips={left:m=>({x:p.x-m,y:p.y,w:m,d:p.d}),right:m=>({x:p.x+p.w,y:p.y,w:m,d:p.d}),
+    top:m=>({x:p.x,y:p.y-m,w:p.w,d:m}),bottom:m=>({x:p.x,y:p.y+p.d,w:p.w,d:m})};
+  for(const [side,make] of Object.entries(strips)) {
+    const free=m=>{const r={...make(m),type:'solid'};return inside(room,r)&&!others.some(q=>contact(r,q))};
     let low=0,high=Math.max(room.w,room.d);
-    const rect={...p,type:'solid'};
-    for(let i=0;i<15;i++){
-      const mid=(low+high)/2;
-      rect[span]=p[span]+mid;
-      rect[axis]=p[axis]-(negative?mid:0);
-      if(inside(room,rect)&&!others.some(q=>contact(rect,q)))low=mid;else high=mid;
-    }
+    if(!free(0.5)){result[side]=0;continue}
+    for(let i=0;i<16;i++){const mid=(low+high)/2;if(free(mid))low=mid;else high=mid}
     result[side]=Math.round(low);
   }
   return result;
+}
+// Residential planning allowances in cm. Zero is the furniture front,
+// following its visible rotation. Fixed columns and plants need only their footprint.
+const allowance={bed:[[0,60],[1,50],[3,50]],single:[[0,60],[1,50]],wardrobe:[[0,60]],
+  desk:[[0,80]],nightstand:[[0,45]],shelf:[[0,60]],chair:[[0,60]],armchair:[[0,60]],
+  sofa:[[0,60]],coffee:[[0,45]],dining:[[0,60],[1,60],[2,60],[3,60]],window:[[0,30]]};
+function strip(p,side,depth){
+  switch(side){
+    case 0:return {x:p.x,y:p.y+p.d,w:p.w,d:depth};
+    case 1:return {x:p.x-depth,y:p.y,w:depth,d:p.d};
+    case 2:return {x:p.x,y:p.y-depth,w:p.w,d:depth};
+    default:return {x:p.x+p.w,y:p.y,w:depth,d:p.d};
+  }
+}
+export function zones(p){
+  return (allowance[p.type]||[]).map(([relative,depth])=>{
+    const side=(relative+(p.angle||0)/90)%4;
+    return {...strip(p,side,depth),side,depth,relative,owner:p.id};
+  });
+}
+function obstruction(room,p,z){return room.pieces.find(q=>q.id!==p.id && contact(z,q))}
+export function assess(room){
+  const findings=[], overlays=[];
+  for(const p of room.pieces){
+    for(const message of physicalIssues(room,p))findings.push({p,message});
+    for(const z of zones(p)){
+      const other=obstruction(room,p,z),blocked=!!other||!inside(room,z);
+      overlays.push({...z,blocked});
+      if(!blocked)continue;
+      let low=0,high=z.depth;
+      for(let i=0;i<10;i++){
+        const mid=(low+high)/2,test=strip(p,z.side,mid);
+        if(inside(room,test)&&!obstruction(room,p,test))low=mid;else high=mid;
+      }
+      const side=z.relative?phrase('بجانب','beside'):phrase('أمام','in front of');
+      const cause=other?label(other.type):phrase('الجدار','the wall');
+      const gap=formatNumber(Math.round(low)),need=formatNumber(z.depth);
+      findings.push({p,other,message:phrase(
+        'المسافة '+side+' '+label(p.type)+' حتى '+cause+' '+gap+' سم. اترك '+need+' سم.',
+        'Clearance '+side+' '+label(p.type)+' to '+cause+' is '+gap+' cm. Allow '+need+' cm.')});
+    }
+  }
+  const door=blockedRoute(room);
+  if(door)findings.push({p:door,message:phrase('الممر من الباب أضيق من ٦٠ سم. باعد بين القطع.','A 60 cm walkway from the door is blocked. Move the pieces farther apart.')});
+  return {findings,overlays};
+}
+// Flood-fill centres of a 60 cm square through free floor from door openings.
+// A 10 cm sampling grid grows in very large rooms to bound interactive cost.
+function blockedRoute(room){
+  const doors=room.pieces.filter(p=>p.type==='door');
+  if(!doors.length)return null;
+  const solids=room.pieces.filter(p=>!wallFeature(p));
+  const step=Math.max(10,Math.ceil(Math.max(room.w,room.d)/90));
+  const cols=Math.floor((room.w-60)/step)+1,rows=Math.floor((room.d-60)/step)+1;
+  if(cols<=0||rows<=0)return doors[0];
+  const cells=new Uint8Array(cols*rows),queue=[];
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const box={x:x*step,y:y*step,w:60,d:60},i=y*cols+x;
+    if(!inside(room,box)||solids.some(q=>overlaps(box,q)))continue;
+    cells[i]=1;
+    if(doors.some(d=>d.w>=60 && overlaps(box,d) &&
+      (d.angle%180?box.y>=d.y-step && box.y+60<=d.y+d.d+step:box.x>=d.x-step && box.x+60<=d.x+d.w+step))){
+      cells[i]=2;queue.push(i);
+    }
+  }
+  if(!queue.length)return doors[0];
+  for(let j=0;j<queue.length;j++){
+    const i=queue[j];
+    for(const k of [i-cols,i+cols,i%cols?i-1:-1,i%cols<cols-1?i+1:-1]){
+      if(cells[k]===1){cells[k]=2;queue.push(k)}
+    }
+  }
+  return cells.includes(1)?doors[0]:null;
+}
+
+// Pack the current inventory around fixed architecture in several orientations.
+// Candidates reserve access in both directions and undergo the full room check.
+export function alternatives(room){
+  const fixed=room.pieces.filter(p=>wallFeature(p)||p.type==='column');
+  const moving=room.pieces.filter(p=>!fixed.includes(p)).sort((a,b)=>b.w*b.d-a.w*a.d);
+  const options=[],signature=pieces=>JSON.stringify(pieces.map(p=>[p.x,p.y,p.angle]));
+  const seen=new Set([signature(room.pieces)]);
+  for(let trial=0;trial<12 && options.length<3 && moving.length;trial++){
+    const placed=[...fixed];
+    for(const original of moving){
+      let found;
+      const p={...original};
+      rotatePiece(p,90*Math.floor(trial/3));
+      const reserved=placed.flatMap(zones);
+      for(let turn=0;turn<4&&!found;turn++,rotatePiece(p)){
+        const step=Math.max(10,Math.ceil(Math.max(room.w,room.d)/60));
+        for(let dy=0;dy<=room.d-p.d&&!found;dy+=step)for(let dx=0;dx<=room.w-p.w;dx+=step){
+          p.x=trial%2?room.w-p.w-dx:dx;p.y=trial%3?room.d-p.d-dy:dy;
+          if(!inside(room,p)||placed.some(q=>contact(p,q))||reserved.some(z=>contact(z,p)))continue;
+          if(zones(p).some(z=>!inside(room,z)||placed.some(q=>contact(z,q))))continue;
+          found={...p};break;
+        }
+      }
+      if(!found)break;
+      placed.push(found);
+    }
+    if(placed.length!==room.pieces.length)continue;
+    const pieces=room.pieces.map(p=>placed.find(q=>p.id===q.id)),key=signature(pieces);
+    if(!seen.has(key)&&!assess({...room,pieces}).findings.length){options.push(pieces);seen.add(key)}
+  }
+  return options;
 }

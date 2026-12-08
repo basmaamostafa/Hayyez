@@ -1,4 +1,4 @@
-import { currentId, profiles, phrase as t } from '../nav.js';
+import { guestId, projectKey, currentId, profiles, phrase as t } from '../nav.js';
 import { normalizeRoom, guestRoom, area, formatNumber as num } from './model.js';
 import { thumbnail } from './graphics.js';
 import { openDialog as sharedDialog, escapeHTML } from '../pages/dialog.js';
@@ -6,7 +6,8 @@ import { openDialog as sharedDialog, escapeHTML } from '../pages/dialog.js';
 const guestKey = 'hayyez.editor.guest.v1';
 const tourKey = 'hayyez.editor.tour.v1';
 const $ = selector => document.querySelector(selector);
-const read = (key, fallback) => JSON.parse(localStorage.getItem(key) || 'null') ?? fallback;
+const storageFor=key=>key===guestKey || key===projectKey(guestId)?sessionStorage:localStorage;
+const read = (key, fallback) => JSON.parse(storageFor(key).getItem(key) || 'null') ?? fallback;
 export function editorDialog(options) {
   const submit = options.onSubmit;
   const dialog = sharedDialog({...options, async onSubmit(data, dialog) {
@@ -43,16 +44,18 @@ function page(name, params = {}) {
 // Snapshots carry their own room boundary. Photos remain on the room so that
 // saving another arrangement does not make a second copy of every upload.
 function geometry(room) {
-  return {w:room.w, d:room.d, shape:room.shape, pieces:structuredClone(room.pieces || [])};
+  return {original:structuredClone(room.original||null),w:room.w, d:room.d, shape:room.shape, pieces:structuredClone(room.pieces || [])};
 }
 
 export function loadContext() {
   const query = new URLSearchParams(location.search);
   const userId = currentId();
-  const user = profiles()[userId];
-  const key = 'hayyez.demo.projects.v1.' + userId;
+  const user = userId===guestId?{}:profiles()[userId];
+  const key = projectKey(userId);
   const project = user && read(key, []).find(p => p.id === query.get('p'));
   const personal = project?.rooms.find(r => r.id === query.get('r'));
+  // No demo room: the editor only opens a room the visitor created.
+  if(!personal){location.replace(userId&&(userId===guestId||user)?page('projects'):page('signin',{next:'projects'}));return null;}
   const room = personal || read(guestKey, null) || guestRoom();
   const layouts = room.layouts || [];
   const requested = layouts.find(l => l.id === query.get('l'));
@@ -90,7 +93,7 @@ function repository(ctx) {
         delete room.door; delete room.window; delete room.column;
       }
       update(room);
-      localStorage.setItem(ctx.guest ? guestKey : ctx.key, JSON.stringify(ctx.guest ? room : projects));
+      storageFor(ctx.guest ? guestKey : ctx.key).setItem(ctx.guest ? guestKey : ctx.key, JSON.stringify(ctx.guest ? room : projects));
     }
   };
 }

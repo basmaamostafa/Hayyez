@@ -51,7 +51,7 @@ html[dir=rtl] .guest-link [aria-hidden]{display:inline-block;transform:scaleX(-1
 @media(prefers-reduced-motion:reduce){.door-leaf,.mode-switch button,.providers button{transition:none}}
 
 .auth-layout{max-width:1080px;align-items:center}
-.mode-switch{display:inline-flex;border-bottom:1px solid var(--steel)}
-.mode-switch button{min-width:90px;min-height:42px}
+.mode-switch{display:inline-grid;border-bottom:1px solid var(--steel)}
+.mode-switch button{min-width:112px;min-height:42px}
 .entry-field input{font-size:16px}
 .auth-local{font-size:14px;line-height:1.55;color:var(--slate);margin-block:10px}

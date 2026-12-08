@@ -1,4 +1,4 @@
-﻿import { phrase, profiles, profileKey, currentId } from '../nav.js';
+﻿import { guestId, projectKey, projectStorage, phrase, profiles, profileKey, currentId } from '../nav.js';
 import { thumbnail as renderThumbnail } from '../editor/graphics.js';
 import { normalizeRoom, area } from '../editor/model.js';
 import { escapeHTML as esc, nameDialog, confirmDialog } from './dialog.js';
@@ -15,8 +15,8 @@ document.body.dataset.title = phrase(document.body.dataset.title, document.body.
 function thumbnail(room) {
   return renderThumbnail(room).replace(/aria-label="[^"]*"/, 'aria-label="' + phrase('مخطط الغرفة', 'Room plan') + '"');
 }
-const storeKey = 'hayyez.demo.projects.v1.' + userId;
-const read = () => JSON.parse(localStorage.getItem(storeKey) || '[]');
+const storeKey = projectKey(userId);
+const read = () => JSON.parse(projectStorage(userId).getItem(storeKey) || '[]');
 const fmt = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-arab' : 'en', { maximumFractionDigits:2 });
 const num = n => fmt.format(n);
 const paths = {
@@ -35,7 +35,7 @@ function href(name, params={}) {
 function update(fn) {
   const all = read();
   fn(all);
-  localStorage.setItem(storeKey, JSON.stringify(all));
+  projectStorage(userId).setItem(storeKey, JSON.stringify(all));
 }
 const projectId = query.get('p');
 const getProject = all => all.find(p=>p.id === projectId);
@@ -63,7 +63,7 @@ function emptyBoard(isProject, actionHTML) {
 function roomPreview(room) { return thumbnail({...room, ...room.draft}); }
 function cards(project,all) {
   const roomsView = !!project;
-  return `<section class="j-collection" aria-label="${roomsView?phrase('غرف المشروع', 'Project rooms'):phrase('قائمة المشروعات', 'Projects')}">${all.map(item=>{
+  return `<section class="j-collection" aria-label="${roomsView?phrase('غرف المشروع', 'Project rooms'):phrase('قائمة المشاريع', 'Projects')}">${all.map(item=>{
     const rooms = roomsView ? [item] : item.rooms;
     const dest = roomsView ? href('editor',{p:project.id,r:item.id}) : href('project',{p:item.id});
     const model = roomsView ? normalizeRoom({...item, ...item.draft}) : null;
@@ -76,14 +76,25 @@ function cards(project,all) {
   }).join('')}</section>`;
 }
 
+function signupLink(){
+  const link=document.createElement('a');
+  link.href='signin.html?mode=create';
+  link.textContent=phrase('أنشئ حسابًا للاحتفاظ بها','Create an account to keep them');
+  return link;
+}
 function dashboard() {
   const all=read(), isDetail=page==='project', project=isDetail?getProject(all):null;
   if (isDetail && !project) { unavailable(); return; }
   const items=project?project.rooms:all;
   const newAction=project? action(phrase('إضافة غرفة', 'Add room'),'',href('room-setup',{p:project.id})):action(phrase('إنشاء مشروع', 'Create project'),'new');
-  const trail=project?[[phrase('مشروعاتي', 'My projects'),href('projects')],[project.name]]:[[phrase('الرئيسية', 'Home'),'../index.html'],[phrase('مشروعاتي', 'My projects')]];
-  app.innerHTML=(project?crumbs(trail):'')+`<header class="j-heading"><h1>${esc(project?project.name:phrase('مشروعاتي', 'My projects'))}${items.length?`<span class="j-count" aria-label="${project?phrase('عدد الغرف', 'Room count'):phrase('عدد المشروعات', 'Project count')}">${num(items.length)}</span>`:''}</h1>${project?'':'<a class="j-profile" href="#profile">'+phrase('تعديل الملف الشخصي','Edit profile')+'</a>'}${items.length?newAction:''}</header>
+  const trail=project?[[phrase('مشاريعي', 'My projects'),href('projects')],[project.name]]:[[phrase('الرئيسية', 'Home'),'../index.html'],[phrase('مشاريعي', 'My projects')]];
+  app.innerHTML=(project?crumbs(trail):'')+`<header class="j-heading"><h1>${esc(project?project.name:phrase('مشاريعي', 'My projects'))}${items.length?`<span class="j-count" aria-label="${project?phrase('عدد الغرف', 'Room count'):phrase('عدد المشاريع', 'Project count')}">${num(items.length)}</span>`:''}</h1>${project||userId===guestId?'':'<a class="j-profile" href="#profile">'+phrase('تعديل الملف الشخصي','Edit profile')+'</a>'}${items.length?newAction:''}</header>
     ${items.length?cards(project,items):emptyBoard(!project,newAction)}`;
+  if(userId===guestId && !project){
+    const note=document.createElement('p');
+    note.append(phrase('مشاريعك مؤقتة في هذه الجلسة. ','Your projects stay in this tab for this session. '),signupLink());
+    app.querySelector('.j-heading').after(note);
+  }
   app.onclick=e=>{
     const btn=e.target.closest('[data-action]');
     const details=btn?.closest('details');
@@ -116,7 +127,7 @@ function dashboard() {
   };
 }
 function unavailable() {
-  app.innerHTML=`<section class="j-empty"><h1>${phrase('المشروع غير متاح', 'Project unavailable')}</h1><a class="btn main" href="${href('projects')}">${phrase('العودة إلى مشروعاتي', 'Back to my projects')}</a></section>`;
+  app.innerHTML=`<section class="j-empty"><h1>${phrase('المشروع غير متاح', 'Project unavailable')}</h1><a class="btn main" href="${href('projects')}">${phrase('العودة إلى مشاريعي', 'Back to my projects')}</a></section>`;
 }
 
 const shapes={rectangle:phrase('مستطيل', 'Rectangle'),square:phrase('مربع', 'Square'),L:phrase('شكل حرف L', 'L-shaped'),cut:phrase('زاوية مشطوفة', 'Cut corner')};
@@ -142,13 +153,17 @@ function setup() {
   const draft=history.state?.roomSetup;
   const photos=draft?.photos || {camera:[],upload:[]};
   const editUrl=href('project',{p:project.id});
-  app.innerHTML=crumbs([[phrase('مشروعاتي', 'My projects'),href('projects')],[project.name,editUrl],[phrase('إعداد الغرفة', 'Room setup')]])+`
+  app.innerHTML=crumbs([[phrase('مشاريعي', 'My projects'),href('projects')],[project.name,editUrl],[phrase('إعداد الغرفة', 'Room setup')]])+`
     <header class="j-heading"><div><h1>${phrase('إعداد الغرفة', 'Room setup')}</h1><p>${phrase('اختر نقطة البداية وأدخل قياسات غرفتك.', 'Choose how to start and enter your room dimensions.')}</p></div></header>
     <div class="j-setup"><form class="j-form" novalidate><div class="j-methods" role="tablist" aria-label="${phrase('طريقة إعداد الغرفة', 'Room setup method')}">${Object.entries(methods).map(([k,[ico,label]])=>`<button type="button" role="tab" id="method-${k}" aria-controls="j-method-panel" data-method="${k}">${icon(ico,19)}${label}</button>`).join('')}</div>
       <section id="j-method-panel" role="tabpanel"></section>
       <label class="field">${phrase('اسم الغرفة', 'Room name')}<input name="roomName" type="text" placeholder="${phrase('مثل غرفة المعيشة', 'e.g. Living room')}" maxlength="80" required></label>
       <div class="j-dims">${[['w',phrase('العرض', 'Width')],['d',phrase('العمق', 'Depth')]].map(([key,label])=>`<label class="field">${label}<span><input type="number" name="${key}" min="150" max="2000" step="1" value="${room[key]}" required><small>${phrase('سم', 'cm')}</small></span></label>`).join('')}</div>
-      <p class="j-error" role="alert"></p><button class="btn main j-submit" type="submit">${phrase('متابعة إلى المحرر', 'Continue to editor')} ${icon('arrow',19)}</button>
+      <fieldset class="j-openings"><legend>${phrase('فتحات الغرفة','Room openings')}</legend>
+      <label><input type="checkbox" name="door"> ${phrase('باب','Door')}</label>
+      <label><input type="checkbox" name="window"> ${phrase('نافذة','Window')}</label>
+      <label>${phrase('مفصلة الباب','Door hinge')} <select name="hinge"><option value="right">${phrase('يمين','Right')}</option><option value="left">${phrase('يسار','Left')}</option></select></label>
+      </fieldset><p class="j-error" role="alert"></p><button class="btn main j-submit" type="submit">${phrase('متابعة إلى المحرر', 'Continue to editor')} ${icon('arrow',19)}</button>
     </form><figure class="j-preview"><div id="j-preview"></div><figcaption></figcaption></figure></div>`;
   const form=app.querySelector('form');
   const panel=document.getElementById('j-method-panel');
@@ -156,6 +171,8 @@ function setup() {
   const field=k=>form.elements.namedItem(k);
   const tabs=[...form.querySelectorAll('[data-method]')];
   function preview() {
+    room.door=field('door').checked;room.window=field('window').checked;room.hinge=field('hinge').value;
+    field('hinge').disabled=!room.door;
     const refs=photos[method]||[];
     const preview=document.getElementById('j-preview');
     const caption=app.querySelector('figcaption');
@@ -238,6 +255,7 @@ function setup() {
   };
   form.oninput=e=>{
     error.textContent='';
+    if(['door','window','hinge'].includes(e.target.name))preview();
     if(['w','d'].includes(e.target.name) && e.target.validity.valid){
       room[e.target.name]=Number(e.target.value);
       if(field('d').readOnly)field('d').value=room.d=room.w;
@@ -265,7 +283,7 @@ function setup() {
   };
   if (draft) {
     selectedShape=draft.selectedShape;
-    field('roomName').value=draft.name;
+    field('roomName').value=draft.name;field('door').checked=!!draft.door;field('window').checked=!!draft.window;field('hinge').value=draft.hinge||'right';
     for (const key of ['w','d']) {
       field(key).value=draft[key];
       if (field(key).validity.valid) room[key]=Number(draft[key]);
@@ -279,7 +297,7 @@ function setup() {
     if (!event.target.closest('.hz-language')) return;
     try {
       if (pending) throw Error();
-      history.replaceState({...history.state,roomSetup:{method,selectedShape,photos,
+      history.replaceState({...history.state,roomSetup:{method,selectedShape,photos,door:room.door,window:room.window,hinge:room.hinge,
         name:field('roomName').value,w:field('w').value,d:field('d').value}},'');
     } catch {
       event.stopPropagation();
@@ -291,7 +309,7 @@ function setup() {
 }
 document.addEventListener('click',e=>document.querySelectorAll('.j-menu[open]').forEach(menu=>{if(!menu.contains(e.target))menu.open=false;}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('.j-menu[open]');if(menu){menu.open=false;menu.querySelector('summary').focus();}}});
-if(!userId || !profiles()[userId]){
+if(userId!==guestId && !profiles()[userId]){
   location.replace(href('signin',{...Object.fromEntries(query),next:page}));
 } else if(page==='room-setup')setup();
 else{
@@ -304,10 +322,17 @@ else{
 }
 
 
-if (page === 'projects' && profiles()[userId]) {
+if (page === 'projects' && (userId===guestId || profiles()[userId])) {
   const dialog=document.querySelector('#profile-dialog'), form=dialog.querySelector('form');
   function openProfile(){
     if(location.hash!=='#profile'||dialog.open)return;
+    if(userId===guestId){
+      form.querySelectorAll('label,button:not([type=button])').forEach(el=>el.hidden=true);
+      form.querySelector('h2').textContent=phrase('ملف الضيف','Guest profile');
+      form.querySelector('[role=status]').textContent=phrase('مشاريعك محفوظة في علامة التبويب هذه فقط.','Your projects stay in this tab for this session.');
+      if(!form.querySelector('a'))form.querySelector('[role=status]').after(signupLink());
+      dialog.showModal();return;
+    }
     const user=profiles()[userId];
     form.elements.name.value=user.name;
     form.elements.email.value=user.email;

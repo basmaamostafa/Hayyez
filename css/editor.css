@@ -89,3 +89,11 @@
   .ed-top-actions{flex-wrap:wrap;justify-content:flex-start}
   .ed-bar .ed-title{min-width:0}
 }
+
+.ed-preview{margin-block:8px;padding:10px;background:#f4f8fb;color:var(--navy);display:grid;gap:8px}.ed-preview p{margin:0;font-size:13px;line-height:1.6}.ed-preview .ed-preview-label{font-weight:700}
+.ed-switch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid #c9d8e6;background:white}.ed-switch button{min-height:36px;border:0;border-inline-start:1px solid #c9d8e6;background:none;font:inherit;font-weight:700;color:var(--slate);cursor:pointer}.ed-switch button:first-child{border-inline-start:0;grid-column:span 2}.ed-switch button[aria-pressed=true]{background:var(--navy);color:white}
+.ed-preview-actions{display:flex;flex-wrap:wrap;gap:6px}.ed-preview-actions button{flex:1 1 auto}.ed-preview-actions .is-primary{background:var(--navy);color:white}
+#viewport.is-preview{outline:2px dashed #3E5F82;outline-offset:-6px}
+
+/* Arabic-only release: the language switch stays in the markup for later */
+html[data-arabic-only] [data-act=language]{display:none!important}

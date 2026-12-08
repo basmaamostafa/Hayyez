@@ -1,5 +1,5 @@
 import {phrase} from "../nav.js";
-import {formatNumber,catalog, label, normalizeRoom, roomPolygon, issues} from './model.js';
+import {formatNumber,catalog, label, normalizeRoom, roomPolygon, assess} from './model.js';
 
 const ink='var(--navy,#0B1F3B)', line='var(--slate,#3E5F82)', steel='var(--steel,#7F9DB8)', ice='var(--ice,#D6E6F4)', white='var(--white,#fff)';
 const paper='#F4F8FB', fabric='#C6D8E5', print='#E7EEF3', warning='var(--warning,#C2410C)';
@@ -85,7 +85,7 @@ function ruler(w,d,pad,unit) {
     path(`M-3 ${a+3}l6 -6M${w-3} ${a+3}l6 -6M${a-3} 3l6 -6M${a-3} ${d+3}l6 -6`,'none','stroke="'+line+'"')+
     txt(w,`translate(${w/2} ${a-size*.95})`)+txt(d,`translate(${a-size*.95} ${d/2}) rotate(-90)`)+'</g>';
 }
-export function planSvg(room,{selected=null,interactive=false,dimensions=true,unit='cm'}={}) {
+export function planSvg(room,{selected=null,interactive=false,dimensions=true,unit='cm',validation,original}={}) {
   const {w,d}=room,polyPoints=roomPolygon(room),pad=Math.max(w,d)*(dimensions?.125:.055);
   const scale=Math.max(w,d)/480;
   let body=path(dpath(polyPoints),paper,`stroke="${ink}" stroke-width="5.5" stroke-linejoin="miter"`);
@@ -97,13 +97,26 @@ export function planSvg(room,{selected=null,interactive=false,dimensions=true,un
       body+=path('M'+x+' '+y+'v-'+Math.min(20,y),'none','stroke="#DEE7ED" stroke-width=".55"');
     }
   }
+  validation ||= interactive?assess(room):{overlays:[],findings:[]};
+  // Clearance zones are drawn only inside the room: a zone cut by a wall reads as 'no space here', not as a shape outside.
+  const clip='zc'+Math.random().toString(36).slice(2,8);
+  let zonesSvg='';
+  for(const z of validation.overlays){
+    if(z.blocked||z.owner===selected){
+      const color=z.blocked?'#C2410C':'#3E5F82';
+      zonesSvg+='<g fill-opacity=".16" stroke="'+color+'" stroke-dasharray="4 3">'+rect(z.x,z.y,z.w,z.d,color)+'</g>';
+    }
+  }
+  if(zonesSvg)body+='<clipPath id="'+clip+'"><path d="'+dpath(polyPoints)+'"/></clipPath><g pointer-events="none" clip-path="url(#'+clip+')">'+zonesSvg+'</g>';
   for(const p of [...room.pieces].sort((a,b)=>(a.id===selected)-(b.id===selected))){
-    const active=selected===p.id,blocked=interactive&&issues(room,p).length>0;
+    const active=selected===p.id,blocked=validation.findings.some(f=>f.p.id===p.id||f.other?.id===p.id);
     const attrs=interactive?`data-piece="${escape(p.id)}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${escape(label(p.type))}"`:'';
     body+=`<g ${attrs} transform="translate(${p.x} ${p.y})" stroke="${blocked?warning:line}" stroke-width="1.55" stroke-linejoin="round">`+
       (interactive?rect(0,0,p.w,p.d,'transparent').replace('<rect','<rect stroke="none"'):'')+
-      oriented(p)+(active&&interactive?selectedOverlay(p,scale):'')+'</g>';
+      (p.type==='door' && interactive?oriented(p).replace('fill="'+paper+'"','fill="'+(blocked?'#C2410C':'#3E5F82')+'" fill-opacity=".18"'):oriented(p))+
+      (blocked?'<g pointer-events="none">'+circle(p.w/2,p.d/2,8*scale,'#C2410C')+'<text x="'+p.w/2+'" y="'+p.d/2+'" text-anchor="middle" dominant-baseline="central" fill="white" stroke="none" font-size="'+13*scale+'">!</text></g>':'')+(active&&interactive?selectedOverlay(p,scale):'')+'</g>';
   }
+  if(original)for(const p of original)body+='<g pointer-events="none" stroke="'+line+'" stroke-width="2" stroke-dasharray="6 4">'+rect(p.x,p.y,p.w,p.d,'none')+'</g>';
   if(dimensions)body+=ruler(w,d,pad,unit);
   return `<svg xmlns="http://www.w3.org/2000/svg" direction="ltr" role="${interactive?'group':'img'}" aria-label="${phrase('المخطط الأفقي','Floor plan')}" viewBox="${[-pad,-pad,w+2*pad,d+pad*1.65].join(' ')}">${body}</svg>`;
 }
