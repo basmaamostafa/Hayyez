@@ -24,6 +24,25 @@ document.fonts.ready.then(refresh);
 for (const image of document.images) if (!image.complete) image.addEventListener('load', refresh, { once: true });
 document.querySelectorAll('#faq details').forEach(item => item.addEventListener('toggle', refresh));
 
-// scroll hint leaves for good once the visitor starts scrolling
-const markScrolled = () => { if (scrollY > 8) { root.classList.add('has-scrolled'); removeEventListener('scroll', markScrolled); } };
-addEventListener('scroll', markScrolled, { passive: true }); markScrolled();
+// scroll hint: a fixed mouse that reads the surface beneath it and hides once the footer comes into view
+const hint = document.querySelector('.scroll-hint'), foot = document.querySelector('.site-footer');
+const darkAt = (x, y) => {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (hint.contains(el) || el.closest('.hz-header,.hz-rail')) continue;
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      const c = getComputedStyle(n).backgroundColor, v = c.match(/[\d.]+/g)?.map(Number);
+      if (!v || (v[3] !== undefined && v[3] < .5)) continue;
+      const k = c.startsWith('color(') ? 255 : 1;
+      return (v[0] * k * .299 + v[1] * k * .587 + v[2] * k * .114) < 110;
+    }
+    return false;
+  }
+  return false;
+};
+let hintFrame = 0;
+const syncHint = () => {
+  hintFrame = 0; const r = hint.getBoundingClientRect();
+  hint.classList.toggle('at-end', foot.getBoundingClientRect().top < innerHeight);
+  hint.classList.toggle('on-dark', darkAt(r.left + r.width / 2, r.top + r.height / 2));
+};
+if (hint && foot) { addEventListener('scroll', () => { hintFrame ||= requestAnimationFrame(syncHint); }, { passive: true }); addEventListener('resize', syncHint); syncHint(); }

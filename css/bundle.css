@@ -1043,14 +1043,15 @@ fieldset label {
 
 /* Cross-browser fix (WebKit): step diagrams in #how had no intrinsic size and blew out the page at 390px. */
 .process li > svg { width:44px; height:33px; flex:none; max-width:30%; }
-/* scroll hint: the scrollbar is hidden, so the hero invites the first scroll and leaves once it starts */
-.scroll-hint { position:absolute; inset-inline:0; margin-inline:auto; width:max-content; bottom:clamp(18px,3.2vh,32px); z-index:3; display:grid; justify-items:center; gap:8px; color:var(--slate); font-size:12px; letter-spacing:.02em; pointer-events:none; opacity:0; transition:opacity .5s ease, translate .5s ease; }
-.is-ready .scroll-hint { opacity:.85; transition-delay:1.2s; }
-.scroll-hint i { position:relative; width:1px; height:40px; background:color-mix(in srgb,var(--steel) 70%,transparent); overflow:hidden; }
-.scroll-hint i::after { content:""; position:absolute; inset-inline:0; top:-40%; height:40%; background:var(--navy); animation:hint-drop 1.8s cubic-bezier(.6,0,.3,1) infinite; }
-@keyframes hint-drop { to { top:100%; } }
-html.has-scrolled .scroll-hint { opacity:0; translate:0 8px; transition-delay:0s; }
-@media (prefers-reduced-motion:reduce) { .scroll-hint i::after { animation:none; top:30%; } }
+/* scroll hint: a small mouse fixed at the bottom centre; it reads the surface beneath it and leaves at the footer */
+.scroll-hint { position:fixed; left:50%; bottom:clamp(16px,3vh,28px); translate:-50% 0; z-index:40; width:22px; color:var(--navy); pointer-events:none; opacity:0; transition:opacity .45s ease, color .35s ease; }
+.is-ready .scroll-hint { opacity:.75; }
+.scroll-hint.on-dark { color:#fff; }
+.scroll-hint.at-end { opacity:0; }
+.scroll-hint svg { display:block; width:100%; height:auto; fill:none; stroke:currentColor; stroke-width:1.6; overflow:visible; }
+.scroll-hint .wheel { stroke-width:2.2; stroke-linecap:round; animation:hint-wheel 1.8s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes hint-wheel { 0% { opacity:0; translate:0 -2px; } 25% { opacity:1; } 75% { opacity:1; translate:0 6px; } 100% { opacity:0; translate:0 8px; } }
+@media (prefers-reduced-motion:reduce) { .scroll-hint .wheel { animation:none; } }
 
 /* Hero: one real-time 3D scene (js/room3d.js) replaces the old SVG oblique drawing. */
 .hero { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); }

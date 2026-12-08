@@ -211,15 +211,15 @@ const start = chapters.findIndex(c => '#' + c.id === location.hash);
 go(start >= 0 ? start : 0, { push: false });
 
 /* shared: autoplay a set of slides only while its chapter (and tab) is visible and motion is allowed */
-const autoplay = (box, count, show, ms) => {
+const autoplay = (box, count, show, ms, { hold = true, still = false } = {}) => {
   const ch = box.closest('.ch'), panel = box.closest('[role=tabpanel]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let i = 0, timer = 0, paused = false;
   const set = n => { i = (n + count) % count; show(i); };
-  const tick = () => { clearTimeout(timer); if (!paused && !reduce.matches && ch.classList.contains('is-active') && !(panel && panel.hidden)) timer = setTimeout(() => { set(i + 1); tick(); }, ms); };
+  const tick = () => { clearTimeout(timer); if (!paused && (still || !reduce.matches) && ch.classList.contains('is-active') && !(panel && panel.hidden)) timer = setTimeout(() => { set(i + 1); tick(); }, ms); };
   const pause = on => () => { paused = on; on ? clearTimeout(timer) : tick(); };
-  box.addEventListener('pointerenter', pause(true)); box.addEventListener('pointerleave', pause(false));
-  box.addEventListener('focusin', pause(true)); box.addEventListener('focusout', pause(false));
+  if (hold) { box.addEventListener('pointerenter', pause(true)); box.addEventListener('pointerleave', pause(false));
+    box.addEventListener('focusin', pause(true)); box.addEventListener('focusout', pause(false)); }
   new MutationObserver(tick).observe(ch, { attributes: true, attributeFilter: ['class'] });
   if (panel) new MutationObserver(tick).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
   box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); set(i + (e.key === 'ArrowLeft' ? 1 : -1)); tick(); } });
@@ -234,8 +234,11 @@ const autoplay = (box, count, show, ms) => {
   const go = autoplay(box, imgs.length, i => {
     imgs.forEach((im, k) => { im.classList.toggle('on', k === i); im.toggleAttribute('aria-hidden', k !== i); if (k === (i + 1) % imgs.length) im.loading = 'eager'; });
     dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i));
-  }, 4200);
+  }, 4200, { hold: false, still: true }); /* keeps rotating after manual steps; reduced motion swaps without the crossfade */
   dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  const at = () => imgs.findIndex(im => im.classList.contains('on'));
+  box.querySelector('.uis-prev').addEventListener('click', () => go(at() - 1));
+  box.querySelector('.uis-next').addEventListener('click', () => go(at() + 1));
 })();
 
 /* 07 · campaign carousel: one large centred post, neighbours smaller and fainter, rotating on its own */
