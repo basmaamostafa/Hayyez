@@ -173,6 +173,9 @@ function surface(header) {
   const blocks = [...document.querySelectorAll('main section, footer')].filter(el => !el.parentElement.closest('section'));
   const probe = () => {
     const y = header.offsetHeight / 2;
+    /* the closing navy band is shorter than the viewport: once it fills the lower half, treat the page end as dark */
+    const end = document.getElementById('cta');
+    if (end && end.getBoundingClientRect().top < innerHeight * .5) return true;
     let hit = null;
     for (const el of blocks) { const r = el.getBoundingClientRect(); if (r.height && r.top <= y && r.bottom > y) hit = el; }
     if (hit) for (let n = hit; n && n !== document.documentElement; n = n.parentElement) { const d = darkBg(n); if (d !== null) return d; }

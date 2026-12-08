@@ -97,3 +97,6 @@ html[dir=ltr] #eye{left:auto;right:3px}
 
 /* the auth page is the destination of both header actions */
 [data-page=auth] .hz-dock .hz-login,[data-page=auth] .hz-dock .hz-primary{display:none}
+/* focus: no outer ring; the field itself fills with a light ice tint */
+[data-page=auth] .entry-field input{transition:background-color .18s ease}
+[data-page=auth] .entry-field input:focus,[data-page=auth] .entry-field input:focus-visible{outline:none;box-shadow:none;border-color:var(--steel);background-color:var(--ice)}

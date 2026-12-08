@@ -23,3 +23,7 @@ function refresh() {
 document.fonts.ready.then(refresh);
 for (const image of document.images) if (!image.complete) image.addEventListener('load', refresh, { once: true });
 document.querySelectorAll('#faq details').forEach(item => item.addEventListener('toggle', refresh));
+
+// scroll hint leaves for good once the visitor starts scrolling
+const markScrolled = () => { if (scrollY > 8) { root.classList.add('has-scrolled'); removeEventListener('scroll', markScrolled); } };
+addEventListener('scroll', markScrolled, { passive: true }); markScrolled();

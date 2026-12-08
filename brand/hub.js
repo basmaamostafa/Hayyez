@@ -93,7 +93,7 @@ document.addEventListener('click', e => {
 
 /* keyboard: arrows follow the reading direction (RTL) */
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input,textarea,[contenteditable=true],[role=tablist],[role=radiogroup],.posts,.po-ctl,.uishow')) return;
+  if (e.target.closest('input,textarea,[contenteditable=true],[role=tablist],[role=radiogroup],.posts,.uishow')) return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const map = { ArrowLeft: 1, ArrowRight: -1 };
   if (e.key === 'Home') { e.preventDefault(); go(0); }
@@ -210,40 +210,45 @@ $$('[role=tablist]').forEach(list => {
 const start = chapters.findIndex(c => '#' + c.id === location.hash);
 go(start >= 0 ? start : 0, { push: false });
 
-/* 06 · UI slideshow: one monitor, captures crossfade; autoplay only while visible and motion is allowed */
+/* shared: autoplay a set of slides only while its chapter (and tab) is visible and motion is allowed */
+const autoplay = (box, count, show, ms) => {
+  const ch = box.closest('.ch'), panel = box.closest('[role=tabpanel]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let i = 0, timer = 0, paused = false;
+  const set = n => { i = (n + count) % count; show(i); };
+  const tick = () => { clearTimeout(timer); if (!paused && !reduce.matches && ch.classList.contains('is-active') && !(panel && panel.hidden)) timer = setTimeout(() => { set(i + 1); tick(); }, ms); };
+  const pause = on => () => { paused = on; on ? clearTimeout(timer) : tick(); };
+  box.addEventListener('pointerenter', pause(true)); box.addEventListener('pointerleave', pause(false));
+  box.addEventListener('focusin', pause(true)); box.addEventListener('focusout', pause(false));
+  new MutationObserver(tick).observe(ch, { attributes: true, attributeFilter: ['class'] });
+  if (panel) new MutationObserver(tick).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); set(i + (e.key === 'ArrowLeft' ? 1 : -1)); tick(); } });
+  set(0); tick();
+  return n => { set(n); tick(); };
+};
+
+/* 06 · UI slideshow: one monitor, product pages crossfade; dots jump to a page */
 (() => {
   const box = document.querySelector('.uishow'); if (!box) return;
   const imgs = [...box.querySelectorAll('.uis-img')], dots = [...box.querySelectorAll('.uis-dots button')];
-  const cap = box.querySelector('.uis-cap'), ch = box.closest('.ch');
-  let i = 0, timer = 0, paused = false;
-  const show = n => {
-    i = (n + imgs.length) % imgs.length;
+  const go = autoplay(box, imgs.length, i => {
     imgs.forEach((im, k) => { im.classList.toggle('on', k === i); im.toggleAttribute('aria-hidden', k !== i); if (k === (i + 1) % imgs.length) im.loading = 'eager'; });
     dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i));
-    cap.innerHTML = '<b>' + imgs[i].dataset.label + '</b><span>' + imgs[i].dataset.cap + '</span>';
-  };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const tick = () => { clearTimeout(timer); if (!paused && !reduce.matches && ch.classList.contains('is-active')) timer = setTimeout(() => { show(i + 1); tick(); }, 4200); };
-  box.querySelector('.uis-next').addEventListener('click', () => { show(i + 1); tick(); });
-  box.querySelector('.uis-prev').addEventListener('click', () => { show(i - 1); tick(); });
-  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); tick(); }));
-  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); show(i + 1); tick(); } else if (e.key === 'ArrowRight') { e.preventDefault(); show(i - 1); tick(); } });
-  box.addEventListener('pointerenter', () => { paused = true; clearTimeout(timer); });
-  box.addEventListener('pointerleave', () => { paused = false; tick(); });
-  box.addEventListener('focusin', () => { paused = true; clearTimeout(timer); });
-  box.addEventListener('focusout', () => { paused = false; tick(); });
-  new MutationObserver(tick).observe(ch, { attributes: true, attributeFilter: ['class'] });
-  tick();
+  }, 4200);
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
 })();
 
-// 07 campaign gallery: horizontal scroll-snap with prev/next (never moves the chapter)
+/* 07 · campaign carousel: one large centred post, neighbours smaller and fainter, rotating on its own */
 (() => {
   const g = document.querySelector('#p-po .posts'); if (!g) return;
-  const prev = document.querySelector('#p-po .po-prev'), next = document.querySelector('#p-po .po-next');
-  const items = () => [...g.querySelectorAll('figure')];
-  const go = dir => { const w = (items()[0]?.getBoundingClientRect().width || 300) + 16; g.scrollBy({ left: dir * w * (getComputedStyle(g).direction === 'rtl' ? -1 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  const upd = () => { const max = g.scrollWidth - g.clientWidth, x = Math.abs(g.scrollLeft); prev.disabled = x < 4; next.disabled = x > max - 4; };
-  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
-  g.addEventListener('scroll', upd, { passive: true }); new ResizeObserver(upd).observe(g); upd();
-  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); go(e.key === 'ArrowLeft' ? 1 : -1); } });
+  const items = [...g.querySelectorAll('figure')], n = items.length;
+  const X = [0, .78, 1.36], S = [1, .72, .52], O = [1, .5, .18];
+  const go = autoplay(g, n, i => items.forEach((f, j) => {
+    let p = ((j - i) % n + n) % n; if (p > n / 2) p -= n;
+    const a = Math.min(Math.abs(p), 3), far = a > 2;
+    f.style.setProperty('--x', far ? 0 : -Math.sign(p) * X[a]); /* RTL: the next post waits on the left */
+    f.style.setProperty('--s', far ? .4 : S[a]); f.style.setProperty('--o', far ? 0 : O[a]); f.style.zIndex = 10 - a;
+    f.toggleAttribute('aria-hidden', p !== 0); f.classList.toggle('is-on', p === 0);
+  }), 3800);
+  items.forEach((f, j) => f.addEventListener('click', () => go(j)));
 })();
