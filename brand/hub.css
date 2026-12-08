@@ -340,10 +340,6 @@ body.dark .p-title{color:var(--steel)}
 .ig-grid>*{aspect-ratio:3/4;width:100%;object-fit:cover;object-position:top}
 .ig-quote{background:var(--navy);color:#fff;display:grid;place-content:center;text-align:center;font-weight:800;font-size:13px;line-height:1.2}
 .ig-quote.q-ice{background:var(--ice);color:var(--navy)}
-.ig-side{display:grid;gap:22px}
-.big-quote{font-size:clamp(24px,2.3vw,36px);font-weight:800;line-height:1.2}
-.rules{list-style:none;padding:0;display:grid;border-top:1px solid var(--line)}
-.rules li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:#2a4060}
 .story-row{display:flex;justify-content:center;align-items:center;gap:4vw;height:100%;min-height:0}
 .phone.sm{--w:min(250px,calc((100svh - var(--bar) - var(--foot) - 190px)*.47))}
 .st{color:#fff}
@@ -538,12 +534,7 @@ body.dark .p-title{color:var(--steel)}
 }
 
 /* 06 site · desktop mockups of the real landing page */
-.ch-ui{grid-template-rows:auto auto minmax(0,1fr);gap:14px}
-.p-site{min-height:0;place-items:center}
-.longpage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:4vw;min-height:0;height:100%;align-items:center}
-.lp-frame{height:100%;min-height:0;overflow-y:auto;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(11,31,59,.35);--c:22px;clip-path:var(--cut);scrollbar-width:thin}
-.lp-frame img{width:100%;height:auto}
-.lp-side{display:grid;gap:18px}
+.ch-ui{grid-template-rows:auto minmax(0,1fr);gap:14px}
 /* 07 campaign posts strip */
 .p-po{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto;gap:10px;align-items:stretch}
 .posts{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;gap:14px;overflow-x:auto;min-height:0;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
@@ -558,8 +549,6 @@ body.dark .p-title{color:var(--steel)}
 .eco-text .hub-end{margin-top:12px}
 .eco-mk{height:min(100%,640px)}
 @media (max-width:860px),(max-height:620px){
-  .longpage{grid-template-columns:1fr;height:auto}
-  .lp-frame{height:60svh;flex:none}
   .posts{grid-auto-columns:min(78vw,320px)}
   .posts img{height:auto;width:100%}
   .p-po{display:flex;flex-direction:column}
@@ -575,4 +564,81 @@ body.dark .p-title{color:var(--steel)}
 @media (min-width:861px) and (min-height:621px){
   .posts{container-type:size}
   .posts img{height:calc(100cqh - 8px);width:calc((100cqh - 8px)*.8);aspect-ratio:auto}
+}
+/* cover: real brand rules instead of abstract units */
+.cover-mark .chamfer-note path{fill:none;stroke:var(--steel);stroke-width:.6;stroke-dasharray:2 1.5}
+.cover-mark .chamfer-note text{fill:var(--steel);opacity:1}
+.cover-mark figcaption{margin-top:0;text-align:center;font-size:15px;color:var(--steel)}
+.cover-mark figcaption .lt{color:#fff}
+/* colour states: same structure, the colour carries the meaning */
+.state{border-inline-start:3px solid}
+.state.warn{border-inline-start-color:var(--warn)}.state.ok{border-inline-start-color:var(--ok)}
+.state>span{color:var(--navy);font-size:14px}
+.state>span b{font-weight:800;margin-inline-end:4px}
+.state.warn>span b{color:var(--warn)}.state.ok>span b{color:var(--ok)}
+/* typography: spread the chapter over the full height between bar and footer */
+@media (min-width:861px) and (min-height:621px){
+  .ch-type{align-items:stretch;padding-bottom:clamp(20px,4vh,48px)}
+  .type-play{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}
+  .type-play .specimen{display:flex;align-items:center;font-size:calc(clamp(110px,min(23vw,40vh),380px)*var(--s));line-height:1.2}
+  .type-scale{align-self:center}
+  .type-scale>p{padding:clamp(8px,1.9vh,20px) 0}
+}
+/* 06 · one photographic monitor, real captures crossfading on its screen */
+.uishow{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0;justify-items:center}
+.uis-stage{position:relative;width:100%;aspect-ratio:1210/800;background:#efe6da;overflow:hidden;--c:22px;clip-path:var(--cut)}
+.uis-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
+.uis-img.on{opacity:1}
+.uis-bar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;width:100%;flex-wrap:wrap}
+.uis-cap{margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--slate);font-size:15px}
+.uis-cap b{color:var(--navy);font-size:17px}
+.uis-ctl{display:flex;align-items:center;gap:10px}
+.uis-ctl>button{width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 22px/1 Manrope;cursor:pointer}
+.uis-ctl>button:hover,.uis-ctl>button:focus-visible{border-color:var(--navy)}
+.uis-dots{display:flex;gap:4px}
+.uis-dots button{border:0;background:none;padding:10px 4px;cursor:pointer;font:600 12px Manrope;color:var(--steel);border-bottom:2px solid var(--line)}
+.uis-dots button[aria-current]{color:var(--navy);border-color:var(--navy)}
+@media (min-width:861px) and (min-height:621px){
+  .uishow{container-type:size;height:100%}
+  .uis-stage{width:min(100%,calc((100cqh - 64px)*1.5125));align-self:center}
+}
+@media (prefers-reduced-motion:reduce){.uis-img{transition:none}}
+/* 07 social · ChatGPT-made campaign designs inside photographic mockups */
+.p-sm{grid-template-rows:minmax(0,1fr) auto;gap:14px}
+.sm-pair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:14px;align-items:center;min-height:0}
+.sm-pair .mk,.st-row .mk{height:auto}
+.sm-pair .mk img,.st-row .mk img{width:100%;height:auto}
+.sm-posts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.sm-posts img,.st-full,.posts img{display:block;width:100%;height:auto;object-fit:cover;box-shadow:0 18px 36px -22px rgba(11,31,59,.45)}
+.sm-posts img{aspect-ratio:4/5}
+.st-row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.563fr));gap:14px;align-items:center;min-height:0}
+.st-full{aspect-ratio:941/1672}
+.p-po{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.posts{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;min-height:0;scrollbar-width:thin}
+.posts figure{margin:0;flex:0 0 auto;display:grid;gap:6px;scroll-snap-align:start}
+.posts figcaption{font-size:12px;color:var(--steel)}
+.po-ctl{display:flex;gap:10px;justify-content:center}
+.po-ctl button{width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 22px/1 Manrope;cursor:pointer}
+.po-ctl button:hover,.po-ctl button:focus-visible{border-color:var(--navy)}
+.po-ctl button:disabled{opacity:.35;cursor:default}
+@media (min-width:861px) and (min-height:621px){
+  .p-sm{container-type:size;height:100%}
+  .sm-pair{height:calc(62cqh - 14px);grid-template-columns:auto auto;justify-content:center;gap:clamp(20px,3vw,48px)}
+  .sm-pair .mk{height:100%}
+  .sm-pair .mk img{width:auto;max-width:100%;height:calc(62cqh - 48px)}
+  .sm-posts{height:38cqh;grid-template-columns:repeat(6,auto);justify-content:center}
+  .sm-posts img{height:38cqh;width:auto}
+  .st-row{height:100%;container-type:size}
+  .st-row .mk img{height:auto;max-height:calc(100cqh - 30px);width:auto;max-width:100%}
+  .st-full{max-height:calc(100cqh - 30px);width:auto;max-width:100%;justify-self:center}
+  .posts{container-type:size}
+  .posts img{height:calc(100cqh - 30px);width:auto;aspect-ratio:auto}
+}
+@media (max-width:860px),(max-height:620px){
+  .sm-pair{grid-template-columns:1fr}
+  .sm-pair .mk:first-child img{max-width:420px;margin-inline:auto}
+  .sm-posts{grid-template-columns:repeat(3,1fr)}
+  .st-row{grid-template-columns:repeat(3,1fr)}
+  .st-row .mk{grid-column:1/-1}
+  .posts figure{width:min(78vw,320px)}
 }

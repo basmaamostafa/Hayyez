@@ -242,3 +242,12 @@ small,.eyebrow {
 }
 
 html[lang=en] body{font-family:Manrope,Tajawal,sans-serif}
+
+/* ScrollTrigger sizes .pin-spacer in whole pixels; at fractional DPR (e.g. 150%) the body is
+   a fraction narrower, the RTL spacer spills 0.33px past the edge and Chrome adds a horizontal
+   scrollbar. Keep spacers inside their container (pinned children are position:fixed meanwhile). */
+.pin-spacer{max-width:100% !important;box-sizing:border-box}
+
+/* hide the default vertical scrollbar; wheel, touch and keyboard scrolling are untouched */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}

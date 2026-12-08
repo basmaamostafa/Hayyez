@@ -93,35 +93,23 @@ document.addEventListener('click', e => {
 
 /* keyboard: arrows follow the reading direction (RTL) */
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input,textarea,[contenteditable=true],[role=tablist],[role=radiogroup],.lp-frame,.posts')) return;
+  if (e.target.closest('input,textarea,[contenteditable=true],[role=tablist],[role=radiogroup],.posts,.po-ctl,.uishow')) return;
   if (e.altKey || e.ctrlKey || e.metaKey) return;
-  const map = { ArrowLeft: 1, ArrowRight: -1, PageDown: 1, PageUp: -1 };
+  const map = { ArrowLeft: 1, ArrowRight: -1 };
   if (e.key === 'Home') { e.preventDefault(); go(0); }
   else if (e.key === 'End') { e.preventDefault(); go(chapters.length - 1); }
   else if (map[e.key]) { e.preventDefault(); step(map[e.key]); }
   if (e.key === 'Escape') closeRail();
 });
 
-/* wheel: one gesture = one chapter, unless the chapter itself scrolls */
-let wheelLock = 0, wheelSum = 0;
-addEventListener('wheel', e => {
-  const ch = chapters[current];
-  if (ch.scrollHeight > ch.clientHeight + 2) {
-    const atEnd = ch.scrollTop + ch.clientHeight >= ch.scrollHeight - 2, atTop = ch.scrollTop <= 0;
-    if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atTop)) return;
-  }
-  const now = performance.now();
-  if (now < wheelLock) return;
-  wheelSum += e.deltaY;
-  if (Math.abs(wheelSum) > 60) { step(wheelSum > 0 ? 1 : -1); wheelSum = 0; wheelLock = now + 1100; }
-}, { passive: true });
+/* wheel: normal vertical scrolling inside a chapter; chapters change only via rail, Previous/Next, keys or swipe */
 
 /* touch: horizontal swipe on touch screens */
 let tx = 0, ty = 0;
 addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !e.target.closest('.posts,.lp-frame,.tabs,input')) step(dx > 0 ? 1 : -1);
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !e.target.closest('.posts,.uishow,.tabs,input')) step(dx > 0 ? 1 : -1);
 }, { passive: true });
 
 /* mobile chapter menu */
@@ -221,3 +209,41 @@ $$('[role=tablist]').forEach(list => {
 /* start */
 const start = chapters.findIndex(c => '#' + c.id === location.hash);
 go(start >= 0 ? start : 0, { push: false });
+
+/* 06 · UI slideshow: one monitor, captures crossfade; autoplay only while visible and motion is allowed */
+(() => {
+  const box = document.querySelector('.uishow'); if (!box) return;
+  const imgs = [...box.querySelectorAll('.uis-img')], dots = [...box.querySelectorAll('.uis-dots button')];
+  const cap = box.querySelector('.uis-cap'), ch = box.closest('.ch');
+  let i = 0, timer = 0, paused = false;
+  const show = n => {
+    i = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, k) => { im.classList.toggle('on', k === i); im.toggleAttribute('aria-hidden', k !== i); if (k === (i + 1) % imgs.length) im.loading = 'eager'; });
+    dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i));
+    cap.innerHTML = '<b>' + imgs[i].dataset.label + '</b><span>' + imgs[i].dataset.cap + '</span>';
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const tick = () => { clearTimeout(timer); if (!paused && !reduce.matches && ch.classList.contains('is-active')) timer = setTimeout(() => { show(i + 1); tick(); }, 4200); };
+  box.querySelector('.uis-next').addEventListener('click', () => { show(i + 1); tick(); });
+  box.querySelector('.uis-prev').addEventListener('click', () => { show(i - 1); tick(); });
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); tick(); }));
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); show(i + 1); tick(); } else if (e.key === 'ArrowRight') { e.preventDefault(); show(i - 1); tick(); } });
+  box.addEventListener('pointerenter', () => { paused = true; clearTimeout(timer); });
+  box.addEventListener('pointerleave', () => { paused = false; tick(); });
+  box.addEventListener('focusin', () => { paused = true; clearTimeout(timer); });
+  box.addEventListener('focusout', () => { paused = false; tick(); });
+  new MutationObserver(tick).observe(ch, { attributes: true, attributeFilter: ['class'] });
+  tick();
+})();
+
+// 07 campaign gallery: horizontal scroll-snap with prev/next (never moves the chapter)
+(() => {
+  const g = document.querySelector('#p-po .posts'); if (!g) return;
+  const prev = document.querySelector('#p-po .po-prev'), next = document.querySelector('#p-po .po-next');
+  const items = () => [...g.querySelectorAll('figure')];
+  const go = dir => { const w = (items()[0]?.getBoundingClientRect().width || 300) + 16; g.scrollBy({ left: dir * w * (getComputedStyle(g).direction === 'rtl' ? -1 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const upd = () => { const max = g.scrollWidth - g.clientWidth, x = Math.abs(g.scrollLeft); prev.disabled = x < 4; next.disabled = x > max - 4; };
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  g.addEventListener('scroll', upd, { passive: true }); new ResizeObserver(upd).observe(g); upd();
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); go(e.key === 'ArrowLeft' ? 1 : -1); } });
+})();

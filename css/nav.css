@@ -148,3 +148,11 @@ html:not([data-arabic-only]) .hz-language{display:inline-flex;min-height:40px;pa
 #toast[data-tone=error]::before{background:#f08a5d}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 
+/* account menu: meaningful line icons instead of diamonds */
+.hz-panel>a::before,.hz-panel>button::before{width:18px;height:18px;border:0;transform:none;background:currentColor;opacity:.8;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.hz-panel>a[aria-current]::before{background:currentColor;opacity:1}
+.hz-panel [data-signout]::before{border:0;background:currentColor}
+.hz-panel [data-projects]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 6h6l2 2h10v11H3z'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E")}
+.hz-panel [data-profile]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5'/%3E%3C/svg%3E")}
+.hz-panel [data-signout]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4H5v16h9'/%3E%3Cpath d='M10 12h10M16 8l4 4-4 4'/%3E%3C/svg%3E")}
+[dir=rtl] .hz-panel [data-signout]::before{transform:scaleX(-1)}

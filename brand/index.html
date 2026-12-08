@@ -37,7 +37,7 @@
 <section class="ch ch-cover" id="cover" data-title="الغلاف" aria-label="الغلاف">
   <div class="cover-grid" aria-hidden="true"></div>
   <div class="cover-text">
-    <p class="kicker" data-r>دليل الهوية البصرية · <span lang="en">1.1</span></p>
+    <p class="kicker" data-r>دليل الهوية البصرية</p>
     <h1 data-r><span>حيز</span><span class="lt" lang="en">HAYYEZ</span></h1>
     <p class="cover-line" data-r>لكل مساحة إمكانيات.<span class="lt" lang="en">Every space has potential.</span></p>
     <button class="go-next" type="button" data-next data-r>ابدأ الجولة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg></button>
@@ -45,10 +45,12 @@
   <figure class="cover-mark" aria-hidden="true">
     <svg class="build" viewBox="-30 -30 220 170">
       <g class="dims"><path d="M0 -14H160M0 -18V-10M160 -18V-10"/><path d="M174 0V110M170 0H178M170 110H178"/>
-      <text x="80" y="-20">12u</text><text x="182" y="58" class="v">8.25u</text></g>
+      <text x="80" y="-20">16</text><text x="184" y="58" class="v">11</text></g>
+      <g class="chamfer-note"><path d="M104 13.3 A20.5 20.5 0 0 0 119 25"/><text x="104" y="33">45°</text></g>
       <path class="draw s-b" pathLength="1" d="M6.66667 0H130L160 30V110H60V40H73.3333V96.6667H146.667V35.519L124.481 13.3333H6.66667V0Z"/>
       <path class="draw s-h" pathLength="1" d="M0 40H13.3333V63.3333H60V76.6667H13.3333V110H0V40Z"/>
     </svg>
+    <figcaption>نسبة ثابتة: <span class="lt">16</span> عرضًا إلى <span class="lt">11</span> ارتفاعًا، وزاوية مشطوفة واحدة بدرجة <span class="lt">45</span>.</figcaption>
   </figure>
   <ol class="cover-index" data-r aria-label="محتوى الدليل"></ol>
 </section>
@@ -115,8 +117,8 @@
   </div>
   <div class="colour-extra" data-r>
     <button class="sw" data-hex="#E8E2D8"><i style="--c:#E8E2D8"></i><span><b>الحجري الدافئ</b> للصور والخامات، خارج النِّسب</span><code>#E8E2D8</code></button>
-    <span class="state warn"><i></i>الكنبة أعرض من الجدار بـ ٢٠ سم<code>#C2410C</code></span>
-    <span class="state ok"><i></i>الباب يفتح بالكامل<code>#1F8A5B</code></span>
+    <span class="state warn"><i></i><span><b>خطأ</b> الكنبة لا تتّسع: تزيد عن الجدار ٢٠ سم</span><code>#C2410C</code></span>
+    <span class="state ok"><i></i><span><b>نجاح</b> الكنبة تتّسع: يبقى من الجدار ١٥ سم</span><code>#1F8A5B</code></span>
   </div>
   <p class="copied" role="status" aria-live="polite"></p>
 </section>
@@ -182,32 +184,21 @@
 
 <!-- 06 · UI elements -->
 <section class="ch ch-ui" id="ui" data-title="واجهة الموقع" aria-labelledby="ui-h">
-  <header class="ch-head" data-r><p class="kicker"><span class="lt">06</span> واجهة الموقع</p><h2 id="ui-h">الموقع الحقيقي، قسمًا بعد قسم.</h2><p class="concept">لقطات من موقع حيز المنشور، على شاشات مكتبية.</p></header>
-  <div class="tabs" role="tablist" aria-label="أقسام الموقع" data-r>
-    <button role="tab" id="t-s1" aria-controls="p-s1" aria-selected="true">الواجهة</button>
-    <button role="tab" id="t-s2" aria-controls="p-s2" aria-selected="false" tabindex="-1">فهم الغرفة</button>
-    <button role="tab" id="t-s3" aria-controls="p-s3" aria-selected="false" tabindex="-1">جرّب قبل أن تنقل</button>
-    <button role="tab" id="t-s4" aria-controls="p-s4" aria-selected="false" tabindex="-1">كيف يعمل</button>
-    <button role="tab" id="t-s5" aria-controls="p-s5" aria-selected="false" tabindex="-1">الصفحة كاملة</button>
-  </div>
-  <div class="panel p-site" id="p-s1" role="tabpanel" aria-labelledby="t-s1">
-    <figure class="mk mk-wide" data-r><img src="./img/mk-site-hero.webp" width="1586" height="992" alt="شاشة مكتبية على طاولة من خشب البلوط تعرض واجهة موقع حيز: الرمز الكبير وعبارة لكل مساحة إمكانيات" loading="lazy"><figcaption>الواجهة: الرمز يبني المساحة، والعبارة تَعِد بإمكانياتها</figcaption></figure>
-  </div>
-  <div class="panel p-site" id="p-s2" role="tabpanel" aria-labelledby="t-s2" hidden>
-    <figure class="mk mk-wide" data-r><img src="./img/mk-site-understand.webp" width="1586" height="992" alt="شاشة مكتبية في استوديو تصميم تعرض قسم حيز يقرأ غرفتك كما هي، مع صورة غرفة فارغة وقائمة الحدود والأبواب والمساحة المتاحة" loading="lazy"><figcaption>فهم الغرفة: حدودها، أبوابها ونوافذها، والمساحة المتاحة</figcaption></figure>
-  </div>
-  <div class="panel p-site" id="p-s3" role="tabpanel" aria-labelledby="t-s3" hidden>
-    <figure class="mk mk-wide" data-r><img src="./img/mk-site-plan.webp" width="1586" height="992" alt="شاشة مكتبية على طاولة رسم تعرض قسم جرّب قبل أن تنقل: غرفة نوم ثلاثية الأبعاد ومؤشر ٣ سم" loading="lazy"><figcaption>جرّب قبل أن تنقل: الغرفة مجسّمة، والفارق بالسنتيمتر</figcaption></figure>
-  </div>
-  <div class="panel p-site" id="p-s4" role="tabpanel" aria-labelledby="t-s4" hidden>
-    <figure class="mk mk-wide" data-r><img src="./img/mk-site-how.webp" width="1586" height="992" alt="شاشة مكتبية في ركن منزلي بين صناديق الانتقال تعرض قسم كيف يعمل: مخطط غرفة بمقاسات 480 × 330 سم ومسافات الحركة" loading="lazy"><figcaption>كيف يعمل: المخطط يقيس المسافة بين القطع قبل أي نقل</figcaption></figure>
-  </div>
-  <div class="panel p-site" id="p-s5" role="tabpanel" aria-labelledby="t-s5" hidden>
-    <div class="longpage" data-r>
-      <div class="lp-frame" tabindex="0" role="region" aria-label="الصفحة الرئيسية كاملة، قابلة للتمرير"><img src="./img/site-full.webp" width="1000" height="5939" alt="لقطات متتالية لأقسام صفحة حيز الرئيسية كما تظهر أثناء التمرير، من الواجهة حتى الدعوة الأخيرة والتذييل" loading="lazy"></div>
-      <div class="lp-side"><p class="big-quote">صفحة واحدة، تسير كما يسير قرار الأثاث.</p>
-      <ol class="rules"><li>الواجهة: وعد واحد واضح.</li><li>فهم الغرفة، ثم كيف يعمل حيز.</li><li>التجربة، وحالات الاستخدام، والأسئلة.</li><li>دعوة أخيرة: ابدأ بخطة، لا بتخمين.</li></ol>
-      <p class="cap">مرّر داخل الإطار لتصفّح الصفحة كاملة.</p></div>
+  <header class="ch-head" data-r><p class="kicker"><span class="lt">06</span> واجهة الموقع</p><h2 id="ui-h">الموقع الحقيقي، قسمًا بعد قسم.</h2><p class="concept">لقطات حقيقية من موقع حيز المنشور، تتبدّل على شاشة واحدة.</p></header>
+  <div class="uishow" data-r aria-roledescription="عرض متتابع" aria-label="أقسام الموقع على شاشة مكتبية">
+    <div class="uis-stage">
+      <img class="uis-img on" src="./img/mk-ui-1.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض واجهة موقع حيز: الرمز الكبير وعبارة لكل مساحة إمكانيات" data-label="الواجهة" data-cap="الرمز يبني المساحة، والعبارة تَعِد بإمكانياتها">
+      <img class="uis-img" src="./img/mk-ui-2.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض قسم حيز يقرأ غرفتك كما هي، مع صورة غرفة فارغة وعلامات الباب والنافذة والخزانة" loading="lazy" data-label="فهم الغرفة" data-cap="حيز يقرأ الغرفة: حدودها، أبوابها ونوافذها، والمساحة المتاحة" aria-hidden="true">
+      <img class="uis-img" src="./img/mk-ui-3.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض قسم كيف يعمل: مخطط غرفة ٤٨٠ × ٣٣٠ سم مع الأثاث ومسافة ٦٠ سم" loading="lazy" data-label="كيف يعمل" data-cap="المخطط بالسنتيمتر، والمسافة بين القطع واضحة" aria-hidden="true">
+      <img class="uis-img" src="./img/mk-ui-4.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض قسم صوّر غرفتك ثم ارسمها بدقة، مع هاتف يلتقط الغرفة" loading="lazy" data-label="ابدأ بالتصوير" data-cap="صوّر غرفتك بالهاتف، ثم ارسمها بدقة" aria-hidden="true">
+      <img class="uis-img" src="./img/mk-ui-5.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض قسم جرّب قبل أن تنقل: غرفة نوم ثلاثية الأبعاد ومؤشر ٣ سم والخزانة لا تُفتح" loading="lazy" data-label="جرّب قبل أن تنقل" data-cap="الغرفة مجسّمة، والفارق يظهر قبل النقل" aria-hidden="true">
+      <img class="uis-img" src="./img/mk-ui-6.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض قسم حالات الاستخدام: مخطط يبيّن ممرًّا بعرض ١٠٢ سم" loading="lazy" data-label="حالات الاستخدام" data-cap="أسئلة حقيقية: كم يبقى للممر؟ هل تعيق الأريكة الباب؟" aria-hidden="true">
+      <img class="uis-img" src="./img/mk-ui-7.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض قسم الأسئلة الشائعة في موقع حيز" loading="lazy" data-label="الأسئلة الشائعة" data-cap="إجابات قصيرة قبل البدء" aria-hidden="true">
+      <img class="uis-img" src="./img/mk-ui-8.webp" width="1210" height="800" alt="شاشة مكتبية على طاولة رسم تعرض الدعوة الأخيرة: ابدأ بخطة لا بتخمين، مع تذييل الموقع" loading="lazy" data-label="الدعوة الأخيرة" data-cap="ابدأ بخطة، لا بتخمين" aria-hidden="true">
+    </div>
+    <div class="uis-bar">
+      <p class="uis-cap" aria-live="polite"><b>الواجهة</b><span>الرمز يبني المساحة، والعبارة تَعِد بإمكانياتها</span></p>
+      <div class="uis-ctl"><button type="button" class="uis-prev" aria-label="القسم السابق">›</button><div class="uis-dots"><button type="button" aria-label="الواجهة" aria-current="true"><span class="lt">01</span></button><button type="button" aria-label="فهم الغرفة"><span class="lt">02</span></button><button type="button" aria-label="كيف يعمل"><span class="lt">03</span></button><button type="button" aria-label="ابدأ بالتصوير"><span class="lt">04</span></button><button type="button" aria-label="جرّب قبل أن تنقل"><span class="lt">05</span></button><button type="button" aria-label="حالات الاستخدام"><span class="lt">06</span></button><button type="button" aria-label="الأسئلة الشائعة"><span class="lt">07</span></button><button type="button" aria-label="الدعوة الأخيرة"><span class="lt">08</span></button></div><button type="button" class="uis-next" aria-label="القسم التالي">‹</button></div>
     </div>
   </div>
 </section>
@@ -219,38 +210,45 @@
     <p class="concept">تطبيقات مفاهيمية للهوية، وليست حسابات منشورة.</p>
   </header>
   <div class="tabs" role="tablist" aria-label="منصات" data-r>
-    <button role="tab" id="t-ig" aria-controls="p-ig" aria-selected="true">إنستغرام</button>
+    <button role="tab" id="t-sm" aria-controls="p-sm" aria-selected="true">إنستغرام وفيسبوك</button>
     <button role="tab" id="t-st" aria-controls="p-st" aria-selected="false" tabindex="-1">القصص</button>
     <button role="tab" id="t-po" aria-controls="p-po" aria-selected="false" tabindex="-1">منشورات الحملة</button>
-    <button role="tab" id="t-fb" aria-controls="p-fb" aria-selected="false" tabindex="-1">فيسبوك</button>
   </div>
 
-  <div class="panel p-ig" id="p-ig" role="tabpanel" aria-labelledby="t-ig">
-    <figure class="mk mk-ig" data-r><img src="./img/mk-ig.webp" width="1122" height="1402" alt="يد تحمل هاتفًا يعرض ملف حيز على إنستغرام: شبكة منشورات حملة مصوّرة لغرف حقيقية بعناوين عربية قصيرة" loading="lazy"><figcaption>ملف إنستغرام مفاهيمي بمنشورات الحملة</figcaption></figure>
-    <div class="ig-side" data-r>
-      <p class="big-quote">صورة معمارية حقيقية، وعنوان واحد يكفي.</p>
-      <ul class="rules"><li>الصورة هي البطل: ضوء من جهة واحدة، ومساحة فارغة للنص.</li><li>عنوان عربي قصير بخط تجوال الثقيل، بلا شرح.</li><li>الكحلي إطار أو شريط، لا طبقة تغطّي الصورة.</li><li>الرمز الرسمي بنسبته الأصلية، في زاوية واحدة.</li></ul>
+  <div class="panel p-sm" id="p-sm" role="tabpanel" aria-labelledby="t-sm">
+    <div class="sm-pair" data-r>
+      <figure class="mk"><img src="./img/mk-ig.webp" width="1122" height="1402" alt="يد تحمل هاتفًا يعرض ملف حيز على إنستغرام بشبكة منشورات الحملة" loading="lazy"><figcaption>إنستغرام</figcaption></figure>
+      <figure class="mk"><img src="./img/mk-fb.webp" width="1586" height="992" alt="شاشة مكتبية تعرض صفحة فيسبوك لحيز بغلاف من منشورات الحملة" loading="lazy"><figcaption>فيسبوك</figcaption></figure>
+    </div>
+    <div class="sm-posts" data-r>
+      <img src="./img/post-1.webp" width="1122" height="1402" alt="منشور: المسافة جزء من التصميم، غرفة جلوس من الأعلى بخطوط مسافات 90 و120 سم تتحول إلى مخطط" loading="lazy">
+      <img src="./img/post-2.webp" width="1122" height="1402" alt="منشور: غرفتك تبدأ من ورقة، مخطط مطوي يرتفع إلى نموذج شقة ثلاثي الأبعاد" loading="lazy">
+      <img src="./img/post-3.webp" width="1122" height="1402" alt="منشور: شاهدها قبل أن تنفذها، غرفة نوم نصفها رسم تقني ونصفها صورة حقيقية" loading="lazy">
+      <img src="./img/post-4.webp" width="1122" height="1402" alt="منشور: هل تتسع؟ كنبة عالقة في باب عرضه 80 سم" loading="lazy">
+      <img src="./img/post-5.webp" width="1122" height="1402" alt="منشور: رتب بيتك قبل أن تنتقل، شقة فارغة وجهاز لوحي يعرضها مؤثثة" loading="lazy">
+      <img src="./img/post-6.webp" width="1122" height="1402" alt="منشور: مساحة صغيرة خطة كبيرة، نموذج استوديو 28 متر مربع بتعليقات توضيحية" loading="lazy">
     </div>
   </div>
 
   <div class="panel p-st" id="p-st" role="tabpanel" aria-labelledby="t-st" hidden>
-    <figure class="mk mk-wide" data-r><img src="./img/mk-stories.webp" width="1586" height="992" alt="ثلاثة هواتف تعرض قصص حملة حيز: الضوء يدخل من جهة واحدة، من الأعلى كل شيء أوضح، بيتك الجديد يبدأ بخطة" loading="lazy"><figcaption>ثلاث قصص بصرية: ضوء، ثم مخطط، ثم دعوة</figcaption></figure>
+    <div class="st-row" data-r>
+      <figure class="mk"><img src="./img/mk-stories.webp" width="1586" height="992" alt="ثلاثة هواتف على قاعدة حجرية تعرض قصص حملة حيز" loading="lazy"><figcaption>القصص على الهاتف</figcaption></figure>
+      <img class="st-full" src="./img/story-1.webp" width="941" height="1672" alt="قصة: أين تضع الكنبة؟ جرب الموقعين في مخطط غرفتك" loading="lazy">
+      <img class="st-full" src="./img/story-2.webp" width="941" height="1672" alt="قصة: من الرسم إلى غرفتك، خطوة واحدة" loading="lazy">
+      <img class="st-full" src="./img/story-3.webp" width="941" height="1672" alt="قصة: صور غرفتك وحيز يرسمها بمقاساتها" loading="lazy">
+    </div>
   </div>
 
   <div class="panel p-po" id="p-po" role="tabpanel" aria-labelledby="t-po" hidden>
-    <div class="posts" data-r tabindex="0" role="region" aria-label="منشورات الحملة، قابلة للتمرير أفقيًا">
-      <img src="./img/post-1.webp" width="1080" height="1350" alt="منشور: كل مساحة لها إمكانيات، على جدار جصّي في غرفة جلوس مضيئة" loading="lazy">
-      <img src="./img/post-2.webp" width="1080" height="1350" alt="منشور: اقرأ غرفتك قبل أن تؤثّثها، صورة علوية لغرفة نوم مع خطوط قياس" loading="lazy">
-      <img src="./img/post-3.webp" width="1080" height="1350" alt="منشور: ٣ سم، فرقٌ صغير يغيّر القرار، يد تقيس فراغًا بين خزانة وباب" loading="lazy">
-      <img src="./img/post-4.webp" width="1080" height="1350" alt="منشور: قبل أن تنقل، جرّب، غرفة فارغة فيها صناديق انتقال" loading="lazy">
-      <img src="./img/post-5.webp" width="1080" height="1350" alt="منشور: مساحة صغيرة، خطة واضحة، استوديو صغير مرتّب داخل إطار كحلي" loading="lazy">
-      <img src="./img/post-6.webp" width="1080" height="1350" alt="منشور: نرسم الغرفة كما هي، لا كما نتمنّاها، على خلفية حجرية" loading="lazy">
+    <div class="posts" data-r tabindex="0" role="region" aria-label="منشورات الحملة، معرض أفقي">
+      <figure><img src="./img/post-1.webp" width="1122" height="1402" alt="منشور: المسافة جزء من التصميم، غرفة جلوس من الأعلى بخطوط مسافات 90 و120 سم تتحول إلى مخطط" loading="lazy"><figcaption class="lt">01</figcaption></figure>
+      <figure><img src="./img/post-2.webp" width="1122" height="1402" alt="منشور: غرفتك تبدأ من ورقة، مخطط مطوي يرتفع إلى نموذج شقة ثلاثي الأبعاد" loading="lazy"><figcaption class="lt">02</figcaption></figure>
+      <figure><img src="./img/post-3.webp" width="1122" height="1402" alt="منشور: شاهدها قبل أن تنفذها، غرفة نوم نصفها رسم تقني ونصفها صورة حقيقية" loading="lazy"><figcaption class="lt">03</figcaption></figure>
+      <figure><img src="./img/post-4.webp" width="1122" height="1402" alt="منشور: هل تتسع؟ كنبة عالقة في باب عرضه 80 سم" loading="lazy"><figcaption class="lt">04</figcaption></figure>
+      <figure><img src="./img/post-5.webp" width="1122" height="1402" alt="منشور: رتب بيتك قبل أن تنتقل، شقة فارغة وجهاز لوحي يعرضها مؤثثة" loading="lazy"><figcaption class="lt">05</figcaption></figure>
+      <figure><img src="./img/post-6.webp" width="1122" height="1402" alt="منشور: مساحة صغيرة خطة كبيرة، نموذج استوديو 28 متر مربع بتعليقات توضيحية" loading="lazy"><figcaption class="lt">06</figcaption></figure>
     </div>
-    <p class="cap">ستة منشورات، ستة تكوينات مختلفة · مرّر أفقيًا</p>
-  </div>
-
-  <div class="panel p-fb" id="p-fb" role="tabpanel" aria-labelledby="t-fb" hidden>
-    <figure class="mk mk-wide" data-r><img src="./img/mk-fb.webp" width="1586" height="992" alt="شاشة حاسوب مكتبي تعرض صفحة فيسبوك مفاهيمية لحيز بغلاف الحملة المصوّر ومنشوراتها" loading="lazy"><figcaption>صفحة فيسبوك مفاهيمية على شاشة مكتبية</figcaption></figure>
+    <div class="po-ctl"><button type="button" class="po-prev" aria-label="المنشور السابق">›</button><button type="button" class="po-next" aria-label="المنشور التالي">‹</button></div>
   </div>
 </section>
 

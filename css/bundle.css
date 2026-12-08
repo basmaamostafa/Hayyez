@@ -267,6 +267,15 @@ small,.eyebrow {
 
 html[lang=en] body{font-family:Manrope,Tajawal,sans-serif}
 
+/* ScrollTrigger sizes .pin-spacer in whole pixels; at fractional DPR (e.g. 150%) the body is
+   a fraction narrower, the RTL spacer spills 0.33px past the edge and Chrome adds a horizontal
+   scrollbar. Keep spacers inside their container (pinned children are position:fixed meanwhile). */
+.pin-spacer{max-width:100% !important;box-sizing:border-box}
+
+/* hide the default vertical scrollbar; wheel, touch and keyboard scrolling are untouched */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+
 .work-section {padding-block:clamp(60px,7vw,110px)}
 .work-section h2 {font-size:clamp(42px,5.2vw,79px);text-wrap:balance}
 .section-lead,.chapter-copy>p:last-child {max-width:55ch;color:var(--text);font-size:clamp(17px,1.5vw,22px);line-height:1.65}
@@ -992,7 +1001,7 @@ fieldset label {
 .faq summary::after { content:"+"; font:400 24px Manrope,sans-serif; color:var(--slate); }
 .faq details[open] summary::after { content:"−"; }
 .faq details p { max-width:58ch; padding-bottom:20px; color:var(--text); }
-#cta { clip-path:polygon(0 32px,32px 0,100% 0,100% 100%,0 100%); }
+#cta { min-height:100svh; display:grid; align-content:center; }
 #smart :focus-visible,.understand :focus-visible { outline-color:white; }
 @media (max-width:820px) {
   .hero { grid-template-columns:1fr; align-items:start; min-height:0; padding-block:32px 28px; gap:16px; }
@@ -1292,6 +1301,14 @@ html:not([data-arabic-only]) .hz-language{display:inline-flex;min-height:40px;pa
 #toast[data-tone=error]::before{background:#f08a5d}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 
+/* account menu: meaningful line icons instead of diamonds */
+.hz-panel>a::before,.hz-panel>button::before{width:18px;height:18px;border:0;transform:none;background:currentColor;opacity:.8;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.hz-panel>a[aria-current]::before{background:currentColor;opacity:1}
+.hz-panel [data-signout]::before{border:0;background:currentColor}
+.hz-panel [data-projects]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 6h6l2 2h10v11H3z'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E")}
+.hz-panel [data-profile]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5'/%3E%3C/svg%3E")}
+.hz-panel [data-signout]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4H5v16h9'/%3E%3Cpath d='M10 12h10M16 8l4 4-4 4'/%3E%3C/svg%3E")}
+[dir=rtl] .hz-panel [data-signout]::before{transform:scaleX(-1)}
 
 .story-defs { position:absolute; width:0; height:0; pointer-events:none; overflow:hidden }
 .drawing-story { position:relative; background:white; color:var(--navy); border-block-start:1px solid var(--border) }
