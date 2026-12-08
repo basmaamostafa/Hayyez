@@ -95,8 +95,7 @@ html:not([data-arabic-only]) .hz-language{display:inline-flex;min-height:40px;pa
   background:var(--navy);color:#fff;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%);opacity:0;transform:translateX(calc(var(--dir,-1) * 6px));transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 [dir=rtl] .hz-rail{--dir:1}
 .hz-rail-tip i{font:700 11px Manrope,sans-serif;font-style:normal;color:var(--steel)}
-.hz-rail a:is(:hover,:focus-visible) .hz-rail-tip,.hz-rail.is-announcing a[aria-current] .hz-rail-tip{opacity:1;transform:none}
-.hz-rail.is-announcing:has(a:hover) a[aria-current]:not(:hover) .hz-rail-tip{opacity:0}
+.hz-rail a:is(:hover,:focus-visible) .hz-rail-tip{opacity:1;transform:none}
 /* over dark sections */
 .hz-rail.on-dark .hz-rail-plate::before{background:rgba(11,31,59,.55);box-shadow:inset 0 0 0 1px rgba(214,230,244,.2)}
 .hz-rail.on-dark a{color:rgba(214,230,244,.5)}.hz-rail.on-dark a.is-past{color:var(--ice)}
