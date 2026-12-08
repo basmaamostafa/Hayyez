@@ -44,10 +44,6 @@ eye.onclick=()=>{
   eye.setAttribute('aria-pressed',String(show));
   eye.setAttribute('aria-label',show?phrase('إخفاء كلمة المرور','Hide password'):phrase('إظهار كلمة المرور','Show password'));
 };
-function note(title,body) {
-  const dialog=document.querySelector('#entry-note');
-  dialog.querySelector('h2').textContent=title;dialog.querySelector('p').textContent=body;dialog.showModal();
-}
 document.querySelector('#forgot').onclick=()=>soon('استعادة كلمة المرور');
 document.querySelectorAll('[data-provider]').forEach(b=>b.onclick=()=>toast('الدخول عبر '+b.dataset.provider+' قيد التطوير. يمكنك الدخول بالبريد الإلكتروني أو المتابعة كضيف.',{tone:'soon',duration:5200}));
 form.oninput=e=>{if(['name','email','password'].includes(e.target.name))error(e.target.name,'')};
